@@ -16,19 +16,25 @@
       "src": "/images/RepartiPol-logo-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/images/RepartiPol-logo-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "screenshots": [
     {
+      "src": "/images/wide-screenshoot.png",
+      "type": "image/png",
+      "sizes": "1920x1020",
+      "form_factor": "wide"
+    },
+    {
       "src": "/images/screenshot1.png",
-      "type": "image/jpeg",
+      "type": "image/png",
       "sizes": "1440x2594"
     },
     {
@@ -50,7 +56,6 @@
       "src": "/images/screenshot5.jpg",
       "type": "image/jpeg",
       "sizes": "1440x2600"
-    
     }
   ]
 }
