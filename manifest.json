@@ -27,29 +27,29 @@
   ],
   "screenshots": [
     {
-      "src": "/images/screenshot1.pg",
+      "src": "/images/screenshot1.png",
       "type": "image/jpeg",
-      "sizes": "1280x720"
+      "sizes": "1440x2594"
     },
     {
       "src": "/images/screenshot2.jpg",
       "type": "image/jpeg",
-      "sizes": "1280x720"
+      "sizes": "1440x2585"
     },
     {
       "src": "/images/screenshot3.jpg",
       "type": "image/jpeg",
-      "sizes": "1280x720"
+      "sizes": "1440x2599"
     },
     {
       "src": "/images/screenshot4.jpg",
       "type": "image/jpeg",
-      "sizes": "1280x720"
+      "sizes": "1440x2603"
     },
     {
       "src": "/images/screenshot5.jpg",
       "type": "image/jpeg",
-      "sizes": "1280x720"
+      "sizes": "1440x2600"
     
     }
   ]
