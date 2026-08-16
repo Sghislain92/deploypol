@@ -41,7 +41,7 @@
 
 <!-- ==================== SERVICE WORKER (optionnel mais recommandé) ==================== -->
 <script>
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
     navigator.serviceWorker.register('/sw.js')
       .then(() => console.log('Service Worker enregistré'))
       .catch(err => console.warn('Erreur SW:', err));
@@ -386,6 +386,10 @@ function render(){
     document.querySelectorAll('.toast').forEach(el => {
       if(el.textContent) el.classList.add('show');
     });
+    // --- INVITATION PWA après 5s si dashboard et non installé ---
+    if(page === 'dashboard' && !window.matchMedia('(display-mode: standalone)').matches) {
+      scheduleInstallInvitation();
+    }
   } catch(e) {
     console.error('Erreur dans render:', e);
     document.getElementById('app').innerHTML = `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f4f7fb;font-family:Arial,sans-serif;">
@@ -447,7 +451,7 @@ function shell(){
       ${navItem('parametres','Paramètres','settings-2')}
       <div class="user"><span class="avatar">${S.account.firstName[0]}</span><div><b>${esc(S.account.firstName)} ${esc(S.account.lastName)}</b><small>${isAdmin() ? 'Admin' : 'Utilisateur'} · <a href="#" onclick="logout();return false;" style="color:#8fa5c4;text-decoration:underline;">Déconnexion</a></small></div></div>
       <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;">
-        <button onclick="logout()" style="width:100%;padding:8px;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">${I('log-out',16)} Déconnexion</button>
+        <button onclick="triggerInstall()" style="width:100%;padding:8px;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">${I('download',16)} Installer l'application</button>
       </div>
     </aside>
     <main class="main">
@@ -519,6 +523,7 @@ function drawer(){
           `<button class="w-full flex gap-3 items-center p-3 rounded-xl ${page===p?'bg-blue-50 text-brand':''}" onclick="go('${p}')">${I(icon,18)}<span>${label}</span></button>`
         ).join('')}
         <button class="w-full flex gap-3 items-center p-3 rounded-xl text-red-600 hover:bg-red-50" onclick="logout()">${I('log-out',18)} Déconnexion</button>
+        <button class="w-full flex gap-3 items-center p-3 rounded-xl" onclick="triggerInstall()">${I('download',18)} Installer l'application</button>
       </div>
       <div class="border-t pt-4 px-4">
         <button class="w-full p-3 flex gap-3" onclick="showInstallBanner()">${I('download',17)}Installer l’application</button>
@@ -2111,6 +2116,101 @@ function toast(msg, type=''){
 // ==================== PWA ====================
 let installPrompt = null;
 let installDismissed = localStorage.getItem('installDismissed') === 'true';
+const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
+
+function isAndroid(){
+  return /android/i.test(navigator.userAgent);
+}
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+
+function triggerInstall(){
+  if(window.matchMedia('(display-mode: standalone)').matches){
+    toast('Application déjà installée.');
+    return;
+  }
+  if(isAndroid() && installPrompt){
+    installPrompt.prompt();
+    installPrompt.userChoice.then(choice => {
+      if(choice.outcome === 'accepted'){
+        toast('Application installée !');
+        localStorage.setItem('installDismissed','true');
+        document.getElementById('installBanner').classList.remove('show');
+      } else {
+        toast('Installation refusée.','info');
+        setReminder();
+      }
+      installPrompt = null;
+    });
+    return;
+  }
+  if(isIOS()){
+    Swal.fire({
+      title: 'Installer RépartiPol',
+      html: `
+        <div style="text-align:left;font-size:14px;line-height:1.6;">
+          <p>Pour installer l'application sur votre iPhone :</p>
+          <ol style="padding-left:20px;margin:10px 0;">
+            <li>1. Ouvrez Safari et allez sur <strong>https://deploypo.vercel.app/</strong></li>
+            <li>2. Appuyez sur l'icône <strong>Partager</strong> <span style="display:inline-block;vertical-align:middle;">${I('share-2',18)}</span></li>
+            <li>3. Faites défiler et choisissez <strong>Ajouter à l'écran d'accueil</strong></li>
+            <li>4. Confirmez en appuyant sur <strong>Ajouter</strong></li>
+          </ol>
+          <p style="margin-top:10px;color:#728198;">L'application s'installera comme une application native.</p>
+        </div>
+      `,
+      confirmButtonText: 'J\'ai compris',
+      cancelButtonText: 'Rappeler plus tard',
+      showCancelButton: true,
+      preConfirm: () => {
+        localStorage.setItem('installDismissed','true');
+        document.getElementById('installBanner').classList.remove('show');
+      }
+    }).then(result => {
+      if(result.dismiss === Swal.DismissReason.cancel){
+        setReminder();
+      }
+    });
+    return;
+  }
+  // Autre navigateur
+  Swal.fire({
+    title: 'Installer RépartiPol',
+    text: 'Utilisez la fonction d\'installation de votre navigateur ou ajoutez le site à vos favoris pour un accès rapide.',
+    icon: 'info',
+    confirmButtonText: 'OK',
+    cancelButtonText: 'Rappeler plus tard',
+    showCancelButton: true
+  }).then(result => {
+    if(result.dismiss === Swal.DismissReason.cancel){
+      setReminder();
+    }
+  });
+}
+
+function setReminder(){
+  const now = Date.now();
+  localStorage.setItem(INSTALL_REMINDER_KEY, String(now));
+}
+
+function shouldRemind(){
+  const last = localStorage.getItem(INSTALL_REMINDER_KEY);
+  if(!last) return true;
+  const diff = Date.now() - parseInt(last);
+  return diff > 12 * 60 * 60 * 1000; // 12h
+}
+
+function scheduleInstallInvitation(){
+  if(window.matchMedia('(display-mode: standalone)').matches) return;
+  if(localStorage.getItem('installDismissed') === 'true') return;
+  if(!shouldRemind()) return;
+  setTimeout(() => {
+    if(window.matchMedia('(display-mode: standalone)').matches) return;
+    if(localStorage.getItem('installDismissed') === 'true') return;
+    triggerInstall();
+  }, 5000);
+}
 
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
@@ -2139,11 +2239,12 @@ document.getElementById('installBtn').addEventListener('click', function(){
         document.getElementById('installBanner').classList.remove('show');
       } else {
         toast('Installation refusée.','info');
+        setReminder();
       }
       installPrompt = null;
     });
   } else {
-    toast('Sur iPhone, utilisez Partager puis Ajouter à l’écran d’accueil.','info');
+    triggerInstall();
   }
 });
 
@@ -2151,13 +2252,14 @@ document.getElementById('installDismiss').addEventListener('click', function(){
   installDismissed = true;
   localStorage.setItem('installDismissed','true');
   document.getElementById('installBanner').classList.remove('show');
+  setReminder();
 });
 
 function showInstallBanner(){
   if(installPrompt){
     document.getElementById('installBanner').classList.add('show');
   } else {
-    toast('Sur iPhone, utilisez Partager puis Ajouter à l’écran d’accueil.','info');
+    triggerInstall();
   }
 }
 window.showInstallBanner = showInstallBanner;
