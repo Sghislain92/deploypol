@@ -7,6 +7,46 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>RépartiPol · Pilotage opérationnel</title>
+<!-- ==================== META DE BASE ==================== -->
+<title>RépartiPol · Gestion opérationnelle des services de police</title>
+<meta name="description" content="RépartiPol – Application de gestion des désignations, repos, permissions et services d'ordre pour les commissariats. Mobile-first, PWA, export WhatsApp/PDF.">
+<meta name="keywords" content="police, désignations, gestion de personnel, service d'ordre, commissariat, planning opérationnel">
+<meta name="author" content="RépartiPol">
+<meta name="robots" content="index, follow">
+
+<!-- ==================== ICÔNES ET FAVICON ==================== -->
+<link rel="icon" href="/images/logo-repartipol.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/logo-repartipol.png">
+
+<!-- ==================== OPEN GRAPH (Facebook, WhatsApp, LinkedIn) ==================== -->
+<meta property="og:title" content="RépartiPol · Gestion opérationnelle des services de police">
+<meta property="og:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Interface mobile-first, export PDF/WhatsApp.">
+<meta property="og:image" content="https://deploypo.vercel.app/images/banniere.png">
+<meta property="og:url" content="https://deploypo.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RépartiPol">
+<meta property="og:locale" content="fr_FR">
+
+<!-- ==================== TWITTER CARD ==================== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RépartiPol · Gestion opérationnelle des services de police">
+<meta name="twitter:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Mobile-first, export PDF/WhatsApp.">
+<meta name="twitter:image" content="https://deploypo.vercel.app/images/banniere.png">
+
+<!-- ==================== PWA / THÈME ==================== -->
+<meta name="theme-color" content="#0e2341">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+
+<!-- ==================== SERVICE WORKER (optionnel mais recommandé) ==================== -->
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(() => console.log('Service Worker enregistré'))
+      .catch(err => console.warn('Erreur SW:', err));
+  }
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{navy:'#0e2341',brand:'#1f5eff',canvas:'#f4f7fb',ink:'#13243d'},fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif']}}}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
