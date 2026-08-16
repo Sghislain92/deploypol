@@ -451,7 +451,7 @@ function shell(){
       ${navItem('parametres','Paramètres','settings-2')}
       <div class="user"><span class="avatar">${S.account.firstName[0]}</span><div><b>${esc(S.account.firstName)} ${esc(S.account.lastName)}</b><small>${isAdmin() ? 'Admin' : 'Utilisateur'} · <a href="#" onclick="logout();return false;" style="color:#8fa5c4;text-decoration:underline;">Déconnexion</a></small></div></div>
       <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;">
-        <button onclick="triggerInstall(false)" style="width:100%;padding:8px;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">${I('download',16)} Installer l'application</button>
+        <button onclick="installButtonClick()" style="width:100%;padding:8px;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">${I('download',16)} Installer l'application</button>
       </div>
     </aside>
     <main class="main">
@@ -525,7 +525,7 @@ function drawer(){
         <button class="w-full flex gap-3 items-center p-3 rounded-xl text-red-600 hover:bg-red-50" onclick="logout()">${I('log-out',18)} Déconnexion</button>
       </div>
       <div class="border-t pt-4 px-4">
-        <button class="w-full p-3 flex gap-3" onclick="showInstallBanner()">${I('download',17)}Installer l’application</button>
+        <button class="w-full p-3 flex gap-3" onclick="installButtonClick()">${I('download',17)}Installer l’application</button>
       </div>
     </aside>
   </div>`;
@@ -2116,12 +2116,22 @@ function toast(msg, type=''){
 let installPrompt = null;
 let installDismissed = localStorage.getItem('installDismissed') === 'true';
 const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
+let installInviteTimer = null;
 
 function isAndroid(){
   return /android/i.test(navigator.userAgent);
 }
 function isIOS(){
   return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+function isMacOS(){
+  return /Macintosh|MacIntel|MacPPC|Mac68K/.test(navigator.platform || navigator.userAgent) && !isIOS();
+}
+function isWindows(){
+  return /Win32|Win64|Windows|WinCE/.test(navigator.platform || '') || /Windows/.test(navigator.userAgent);
+}
+function isChromeOS(){
+  return /CrOS/.test(navigator.userAgent);
 }
 
 function showIOSInstructions(){
@@ -2144,18 +2154,38 @@ function showIOSInstructions(){
   });
 }
 
+function showMacInstructions(){
+  return Swal.fire({
+    title: 'Installer sur Mac',
+    html: `
+      <div style="text-align:left;font-size:14px;line-height:1.6;">
+        <p>Pour installer l'application sur votre Mac :</p>
+        <ol style="padding-left:20px;margin:10px 0;">
+          <li>1. Si vous utilisez <strong>Safari</strong> : ouvrez le menu <strong>Fichier</strong>, puis choisissez <strong>Ajouter au Dock</strong> (ou <strong>Ajouter à l'écran d'accueil</strong> selon la version).</li>
+          <li>2. Si vous utilisez <strong>Chrome</strong> ou <strong>Edge</strong> : cliquez sur l'icône d'installation <span style="display:inline-block;vertical-align:middle;">${I('download',18)}</span> dans la barre d'adresse, ou ouvrez le menu du navigateur puis choisissez <strong>Installer RépartiPol</strong>.</li>
+        </ol>
+        <p style="margin-top:10px;color:#728198;">L'application s'ouvrira ensuite comme une application indépendante.</p>
+      </div>
+    `,
+    confirmButtonText: 'J\'ai compris',
+    allowOutsideClick: false
+  });
+}
+
 function triggerInstall(showSwalIfNeeded = true){
   if(window.matchMedia('(display-mode: standalone)').matches){
     toast('Application déjà installée.');
     return;
   }
 
-  // Cas Android avec beforeinstallprompt disponible
-  if(isAndroid() && installPrompt){
+  // Prompt natif disponible (Android, ChromeOS, Windows avec Chrome/Edge, etc.)
+  // -> on démarre directement l'installation, sans Swal intermédiaire.
+  if(installPrompt){
     installPrompt.prompt();
     installPrompt.userChoice.then(choice => {
       if(choice.outcome === 'accepted'){
         toast('Application installée !');
+        installDismissed = true;
         localStorage.setItem('installDismissed','true');
         document.getElementById('installBanner').classList.remove('show');
       } else {
@@ -2167,13 +2197,19 @@ function triggerInstall(showSwalIfNeeded = true){
     return;
   }
 
-  // Cas iOS : on affiche les instructions
+  // Cas iOS : on affiche les instructions dédiées
   if(isIOS()){
     showIOSInstructions();
     return;
   }
 
-  // Autres navigateurs (desktop, etc.)
+  // Cas macOS sans prompt natif disponible (ex: Safari) : instructions dédiées
+  if(isMacOS()){
+    showMacInstructions();
+    return;
+  }
+
+  // Autres cas (Windows/ChromeOS/desktop sans prompt natif disponible, etc.)
   if(showSwalIfNeeded){
     Swal.fire({
       title: 'Installer RépartiPol',
@@ -2191,6 +2227,15 @@ function triggerInstall(showSwalIfNeeded = true){
     toast('Utilisez la fonction d\'installation de votre navigateur.');
   }
 }
+
+// Point d'entrée unique pour le(s) bouton(s) "Installer l'application"
+// (barre latérale desktop + menu tiroir mobile) : ferme le menu mobile
+// s'il est ouvert, puis lance la logique d'installation adaptée à la plateforme.
+function installButtonClick(){
+  if(menu){ menu = false; render(); }
+  triggerInstall(false);
+}
+window.installButtonClick = installButtonClick;
 
 function showInstallInvitation(){
   if(window.matchMedia('(display-mode: standalone)').matches) return;
@@ -2232,8 +2277,11 @@ function shouldRemind(){
 
 function scheduleInstallInvitation(){
   if(page === 'dashboard' && !window.matchMedia('(display-mode: standalone)').matches){
-    // Utiliser un timeout pour laisser le temps à la page de se charger
-    setTimeout(() => {
+    // On annule un éventuel timer déjà programmé (ex: dashboard rerendu
+    // plusieurs fois en moins de 5s, comme lors d'une recherche tapée)
+    // afin de ne jamais afficher deux invitations en double.
+    if(installInviteTimer) clearTimeout(installInviteTimer);
+    installInviteTimer = setTimeout(() => {
       showInstallInvitation();
     }, 5000);
   }
