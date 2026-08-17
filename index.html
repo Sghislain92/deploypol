@@ -298,7 +298,7 @@ function isStale(agentId, positionId, dateStr){
   return diff >= 5;
 }
 
-// ==================== PWA - DÉTECTION AMÉLIORÉE ====================
+// ==================== PWA - DÉTECTION ET GESTION ====================
 
 function isIOS(){
   return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -342,14 +342,40 @@ function getDeviceType(){
 }
 
 function getInstallMessage(){
-  if(isStandalone()) return 'Application installée';
+  if(isStandalone()) return 'Application déjà installée';
   const device = getDeviceType();
   return `Installer RépartiPol sur votre ${device}`;
 }
 
+// === GESTION DE L'INSTALLATION ===
+let installPrompt = null;
+let installDismissed = localStorage.getItem('installDismissed') === 'true';
+const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
+let installInviteTimer = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  console.log('[PWA] beforeinstallprompt capturé');
+  if(!installDismissed && !isStandalone()){
+    document.getElementById('installBanner').classList.add('show');
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('[PWA] Application installée');
+  installPrompt = null;
+  installDismissed = true;
+  localStorage.setItem('installDismissed', 'true');
+  document.getElementById('installBanner').classList.remove('show');
+  toast('Application installée avec succès');
+});
+
+// === FONCTION PRINCIPALE D'INSTALLATION ===
 function triggerInstallFromLogin(e){
   if(e) e.preventDefault();
   
+  // Vérification si déjà installée
   if(isStandalone()){
     toast('Application déjà installée.');
     return;
@@ -441,30 +467,8 @@ function triggerInstallFromLogin(e){
   }
 }
 
-let installPrompt = null;
-let installDismissed = localStorage.getItem('installDismissed') === 'true';
-const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
-let installInviteTimer = null;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  installPrompt = e;
-  console.log('[PWA] beforeinstallprompt capturé');
-  if(!installDismissed && !isStandalone()){
-    document.getElementById('installBanner').classList.add('show');
-  }
-});
-
-window.addEventListener('appinstalled', () => {
-  console.log('[PWA] Application installée');
-  installPrompt = null;
-  installDismissed = true;
-  localStorage.setItem('installDismissed', 'true');
-  document.getElementById('installBanner').classList.remove('show');
-  toast('Application installée avec succès');
-});
-
 function triggerInstall(showSwalIfNeeded = true){
+  // Vérification si déjà installée
   if(isStandalone()){
     toast('Application déjà installée.');
     return;
@@ -560,6 +564,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if(installBtn){
     installBtn.addEventListener('click', function(e){
       e.preventDefault();
+      
+      // Vérification si déjà installée
+      if(isStandalone()){
+        toast('Application déjà installée.');
+        return;
+      }
+      
       if(installPrompt){
         installPrompt.prompt();
         installPrompt.userChoice.then(choice => {
@@ -749,6 +760,7 @@ window.getDeviceType = getDeviceType;
 window.getInstallMessage = getInstallMessage;
 window.triggerInstallFromLogin = triggerInstallFromLogin;
 window.triggerInstall = triggerInstall;
+window.isStandalone = isStandalone;
 
 // ==================== RENDU ====================
 function render(){
@@ -782,6 +794,7 @@ function render(){
 
 function loginPage(){
   const installMsg = getInstallMessage();
+  const isInstalled = isStandalone();
   return `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fb;padding:20px;font-family:'DM Sans',sans-serif;">
     <div style="max-width:400px;width:100%;background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.08);">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
@@ -2489,10 +2502,10 @@ function toast(msg, type=''){
 
 // ==================== PWA - COMPLÉMENT ====================
 function showInstallBanner(){
-  if(installPrompt){
+  if(installPrompt && !isStandalone()){
     document.getElementById('installBanner').classList.add('show');
   } else {
-    triggerInstall(false);
+    document.getElementById('installBanner').classList.remove('show');
   }
 }
 window.showInstallBanner = showInstallBanner;
