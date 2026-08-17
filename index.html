@@ -7,18 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>RépartiPol · Pilotage opérationnel</title>
-<!-- ==================== META DE BASE ==================== -->
-<title>RépartiPol · Gestion opérationnelle des services de police</title>
 <meta name="description" content="RépartiPol – Application de gestion des désignations, repos, permissions et services d'ordre pour les commissariats. Mobile-first, PWA, export WhatsApp/PDF.">
 <meta name="keywords" content="police, désignations, gestion de personnel, service d'ordre, commissariat, planning opérationnel">
 <meta name="author" content="RépartiPol">
 <meta name="robots" content="index, follow">
-
-<!-- ==================== ICÔNES ET FAVICON ==================== -->
 <link rel="icon" href="https://deploypo.vercel.app/images/logo-repartipol.png" type="image/png">
 <link rel="apple-touch-icon" href="https://deploypo.vercel.app/images/logo-repartipol.png">
-
-<!-- ==================== OPEN GRAPH (Facebook, WhatsApp, LinkedIn) ==================== -->
 <meta property="og:title" content="RépartiPol · Gestion opérationnelle des services de police">
 <meta property="og:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Interface mobile-first, export PDF/WhatsApp.">
 <meta property="og:image" content="https://deploypo.vercel.app/images/banniere.png">
@@ -26,20 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RépartiPol">
 <meta property="og:locale" content="fr_FR">
-
-<!-- ==================== TWITTER CARD ==================== -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RépartiPol · Gestion opérationnelle des services de police">
 <meta name="twitter:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Mobile-first, export PDF/WhatsApp.">
 <meta name="twitter:image" content="https://deploypo.vercel.app/images/banniere.png">
-
-<!-- ==================== PWA / THÈME ==================== -->
 <meta name="theme-color" content="#0e2341">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="https://deploypo.vercel.app/manifest.json">
 
-<!-- ==================== SERVICE WORKER (optionnel mais recommandé) ==================== -->
 <script>
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
     navigator.serviceWorker.register('/sw.js')
@@ -89,7 +78,7 @@
 </style>
 </head>
 <body><div id="app"></div><div id="toast"></div>
-<div class="install-banner" id="installBanner"><p>📲 Installez RépartiPol pour un accès rapide et hors ligne.</p><button class="primary btn" id="installBtn">Installer</button><button class="secondary btn" id="installDismiss">Plus tard</button></div>
+<div class="install-banner" id="installBanner"><p>Installer l'application pour un accès rapide et hors ligne.</p><button class="primary btn" id="installBtn">Installer</button><button class="secondary btn" id="installDismiss">Plus tard</button></div>
 <script>
 (function(){
 "use strict";
@@ -301,6 +290,278 @@ function isStale(agentId, positionId, dateStr){
   return diff >= 5;
 }
 
+// ==================== PWA - GESTION D'INSTALLATION ====================
+let installPrompt = null;
+let installDismissed = localStorage.getItem('installDismissed') === 'true';
+const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
+let installInviteTimer = null;
+
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+function isMacOS(){
+  return /Macintosh|MacIntel|MacPPC|Mac68K/.test(navigator.platform || navigator.userAgent) && !isIOS();
+}
+function isAndroid(){
+  return /android/i.test(navigator.userAgent);
+}
+function isWindows(){
+  return /Win32|Win64|Windows|WinCE/.test(navigator.platform || '') || /Windows/.test(navigator.userAgent);
+}
+function isChromeOS(){
+  return /CrOS/.test(navigator.userAgent);
+}
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function getDeviceType(){
+  if(isIOS()) return 'iPhone/iPad';
+  if(isAndroid()) return 'Téléphone';
+  if(isMacOS()) return 'ordinateur';
+  if(isWindows()) return 'ordinateur';
+  if(isChromeOS()) return 'ordinateur';
+  return 'appareil';
+}
+
+function getInstallMessage(){
+  if(isStandalone()) return '';
+  const device = getDeviceType();
+  return `Installer RépartiPol sur votre ${device}`;
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  console.log('[PWA] beforeinstallprompt capturé');
+  if(!installDismissed && !isStandalone()){
+    document.getElementById('installBanner').classList.add('show');
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('[PWA] Application installée');
+  installPrompt = null;
+  installDismissed = true;
+  localStorage.setItem('installDismissed', 'true');
+  document.getElementById('installBanner').classList.remove('show');
+  toast('Application installée avec succès');
+});
+
+function triggerInstall(showSwalIfNeeded = true){
+  if(isStandalone()){
+    toast('Application déjà installée.');
+    return;
+  }
+
+  if(installPrompt){
+    console.log('[PWA] Lancement installation native');
+    installPrompt.prompt();
+    installPrompt.userChoice.then((choiceResult) => {
+      if(choiceResult.outcome === 'accepted') {
+        console.log('[PWA] Installation acceptée');
+        installDismissed = true;
+        localStorage.setItem('installDismissed', 'true');
+        document.getElementById('installBanner').classList.remove('show');
+      } else {
+        console.log('[PWA] Installation refusée');
+        setReminder(5);
+      }
+      installPrompt = null;
+    });
+    return;
+  }
+
+  if(isIOS()){
+    showIOSInstructions();
+    return;
+  }
+
+  if(isMacOS()){
+    showMacInstructions();
+    return;
+  }
+
+  if(showSwalIfNeeded){
+    if(isAndroid()){
+      Swal.fire({
+        title: 'Installer RépartiPol',
+        html: `
+          <div style="text-align:left;font-size:14px;line-height:1.6;">
+            <p>Pour installer l'application sur votre téléphone :</p>
+            <ol style="padding-left:20px;margin:10px 0;">
+              <li>1. Ouvrez le menu Chrome (⋮ en haut à droite)</li>
+              <li>2. Choisissez <strong>"Installer l'application"</strong></li>
+              <li>3. Confirmez en appuyant sur <strong>"Installer"</strong></li>
+            </ol>
+            <p style="margin-top:10px;color:#728198;">L'application s'installera comme une application native.</p>
+          </div>
+        `,
+        confirmButtonText: 'J\'ai compris',
+        cancelButtonText: 'Rappeler plus tard',
+        showCancelButton: true,
+        confirmButtonColor: '#1f5eff'
+      }).then(result => {
+        if(result.dismiss === Swal.DismissReason.cancel){
+          setReminder(5);
+        }
+      });
+    } else {
+      Swal.fire({
+        title: 'Installer RépartiPol',
+        text: 'Utilisez la fonction d\'installation de votre navigateur ou ajoutez le site à vos favoris pour un accès rapide.',
+        icon: 'info',
+        confirmButtonText: 'OK',
+        cancelButtonText: 'Rappeler plus tard',
+        showCancelButton: true,
+        confirmButtonColor: '#1f5eff'
+      }).then(result => {
+        if(result.dismiss === Swal.DismissReason.cancel){
+          setReminder(5);
+        }
+      });
+    }
+  } else {
+    toast('Utilisez la fonction d\'installation de votre navigateur.');
+  }
+}
+
+function installButtonClick(){
+  if(menu){ menu = false; render(); }
+  triggerInstall(false);
+}
+window.installButtonClick = installButtonClick;
+
+function handleInstallBanner(){
+  if(isStandalone() || installDismissed){
+    document.getElementById('installBanner').classList.remove('show');
+  } else if(installPrompt){
+    document.getElementById('installBanner').classList.add('show');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const installBtn = document.getElementById('installBtn');
+  const installDismiss = document.getElementById('installDismiss');
+
+  if(installBtn){
+    installBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      if(installPrompt){
+        installPrompt.prompt();
+        installPrompt.userChoice.then(choice => {
+          if(choice.outcome === 'accepted'){
+            toast('Application installée !');
+            installDismissed = true;
+            localStorage.setItem('installDismissed','true');
+            document.getElementById('installBanner').classList.remove('show');
+          } else {
+            toast('Installation refusée.','info');
+            setReminder(5);
+          }
+          installPrompt = null;
+        });
+      } else {
+        triggerInstall(false);
+      }
+    });
+  }
+
+  if(installDismiss){
+    installDismiss.addEventListener('click', function(){
+      installDismissed = true;
+      localStorage.setItem('installDismissed','true');
+      document.getElementById('installBanner').classList.remove('show');
+      setReminder(5);
+    });
+  }
+});
+
+function showIOSInstructions(){
+  return Swal.fire({
+    title: 'Installer sur iPhone/iPad',
+    html: `
+      <div style="text-align:left;font-size:14px;line-height:1.6;">
+        <p>Pour installer l'application sur votre iPhone/iPad :</p>
+        <ol style="padding-left:20px;margin:10px 0;">
+          <li>1. Ouvrez Safari et allez sur <strong>https://deploypo.vercel.app/</strong></li>
+          <li>2. Appuyez sur l'icône <strong>Partager</strong></li>
+          <li>3. Faites défiler et choisissez <strong>Ajouter à l'écran d'accueil</strong></li>
+          <li>4. Confirmez en appuyant sur <strong>Ajouter</strong></li>
+        </ol>
+        <p style="margin-top:10px;color:#728198;">L'application s'installera comme une application native.</p>
+      </div>
+    `,
+    confirmButtonText: 'J\'ai compris',
+    allowOutsideClick: false,
+    confirmButtonColor: '#1f5eff'
+  });
+}
+
+function showMacInstructions(){
+  return Swal.fire({
+    title: 'Installer sur Mac',
+    html: `
+      <div style="text-align:left;font-size:14px;line-height:1.6;">
+        <p>Pour installer l'application sur votre Mac :</p>
+        <ol style="padding-left:20px;margin:10px 0;">
+          <li>1. Si vous utilisez <strong>Safari</strong> : ouvrez le menu <strong>Fichier</strong>, puis choisissez <strong>Ajouter au Dock</strong>.</li>
+          <li>2. Si vous utilisez <strong>Chrome</strong> ou <strong>Edge</strong> : cliquez sur l'icône d'installation dans la barre d'adresse, ou ouvrez le menu du navigateur puis choisissez <strong>Installer RépartiPol</strong>.</li>
+        </ol>
+        <p style="margin-top:10px;color:#728198;">L'application s'ouvrira ensuite comme une application indépendante.</p>
+      </div>
+    `,
+    confirmButtonText: 'J\'ai compris',
+    allowOutsideClick: false,
+    confirmButtonColor: '#1f5eff'
+  });
+}
+
+function setReminder(hours = 5){
+  const now = Date.now();
+  const interval = hours * 60 * 60 * 1000;
+  localStorage.setItem(INSTALL_REMINDER_KEY, String(now + interval));
+}
+
+function shouldRemind(){
+  const target = localStorage.getItem(INSTALL_REMINDER_KEY);
+  if(!target) return true;
+  return Date.now() >= parseInt(target);
+}
+
+function scheduleInstallInvitation(){
+  if(page === 'dashboard' && !isStandalone() && !installDismissed){
+    if(installInviteTimer) clearTimeout(installInviteTimer);
+    installInviteTimer = setTimeout(() => {
+      if(shouldRemind()){
+        showInstallInvitation();
+      }
+    }, 5000);
+  }
+}
+
+function showInstallInvitation(){
+  if(isStandalone() || installDismissed || !shouldRemind()) return;
+  
+  Swal.fire({
+    title: 'Installer RépartiPol',
+    text: 'Installez l\'application pour un accès rapide et hors ligne.',
+    icon: 'info',
+    confirmButtonText: 'Installer',
+    cancelButtonText: 'Rappeler plus tard',
+    showCancelButton: true,
+    allowOutsideClick: false,
+    confirmButtonColor: '#1f5eff',
+    cancelButtonColor: '#6b7280'
+  }).then(result => {
+    if(result.isConfirmed){
+      triggerInstall(false);
+    } else {
+      setReminder(5);
+    }
+  });
+}
+
 // ==================== NAVIGATION ====================
 function go(nextPage){
   page = nextPage;
@@ -371,6 +632,8 @@ window.saveRepos = saveRepos;
 window.addServiceOrdre = addServiceOrdre;
 window.removeServiceOrdre = removeServiceOrdre;
 window.saveServiceOrdre = saveServiceOrdre;
+window.getDeviceType = getDeviceType;
+window.getInstallMessage = getInstallMessage;
 
 // ==================== RENDU ====================
 function render(){
@@ -386,8 +649,7 @@ function render(){
     document.querySelectorAll('.toast').forEach(el => {
       if(el.textContent) el.classList.add('show');
     });
-    // --- INVITATION PWA après 5s si dashboard et non installé ---
-    if(page === 'dashboard' && !window.matchMedia('(display-mode: standalone)').matches) {
+    if(page === 'dashboard' && !isStandalone()) {
       scheduleInstallInvitation();
     }
   } catch(e) {
@@ -404,6 +666,8 @@ function render(){
 }
 
 function loginPage(){
+  const installMsg = getInstallMessage();
+  const deviceType = getDeviceType();
   return `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fb;padding:20px;font-family:'DM Sans',sans-serif;">
     <div style="max-width:400px;width:100%;background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.08);">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
@@ -422,7 +686,11 @@ function loginPage(){
         </div>
         <button type="submit" style="width:100%;padding:14px;background:#1f5eff;color:#fff;border:none;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 12px rgba(31,94,255,.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''">Se connecter</button>
       </form>
-      <div style="margin-top:16px;font-size:12px;color:#728198;text-align:center;">admin / administrateur · user / utilisateur</div>
+      <div style="margin-top:16px;font-size:13px;color:#1f5eff;text-align:center;">
+        <a href="#" onclick="event.preventDefault();triggerInstall(true);" style="color:#1f5eff;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+          ${I('download',16)} ${installMsg || 'Installer RépartiPol'}
+        </a>
+      </div>
     </div>
   </div>`;
 }
@@ -720,8 +988,8 @@ function stationPersonnelDetail(stationId){
   if(!st) return '<p>Unité introuvable</p>';
   const agents = S.personnel.filter(p => p.stationId === stationId);
   const isActive = stationId === activeStationId;
-  const canModify = isActive && isAdmin(); // pour les boutons édition et désactivation
-  const canChangeStatus = isActive; // le user peut changer le statut
+  const canModify = isActive && isAdmin();
+  const canChangeStatus = isActive;
 
   let agentCards = agents.map(a => {
     let statusOptions = ['disponible','congé','malade','permissionnaire','déposer','service d\'ordre','AD','PP','désactivé'].map(s => 
@@ -1366,7 +1634,7 @@ function shareWhatsApp(){
     return;
   }
   navigator.clipboard.writeText(exportTextData).then(() => {
-    toastLong('✅ Texte copié ! Veuillez ouvrir WhatsApp pour coller la désignation dans la conversation de votre choix.');
+    toastLong('Texte copié ! Veuillez ouvrir WhatsApp pour coller la désignation dans la conversation de votre choix.');
   }).catch(() => {
     const textarea = document.createElement('textarea');
     textarea.value = exportTextData;
@@ -1374,7 +1642,7 @@ function shareWhatsApp(){
     textarea.select();
     document.execCommand('copy');
     document.body.removeChild(textarea);
-    toastLong('✅ Texte copié ! Veuillez ouvrir WhatsApp pour coller la désignation dans la conversation de votre choix.');
+    toastLong('Texte copié ! Veuillez ouvrir WhatsApp pour coller la désignation dans la conversation de votre choix.');
   });
 }
 
@@ -1411,7 +1679,7 @@ function resetToday(){
 }
 function applyPendingSelections(){}
 
-// ==================== HISTORIQUE (avec services d'ordre et permissions) ====================
+// ==================== HISTORIQUE ====================
 function historyView(){
   const designations = S.designations.filter(d => d && d.date && Number.isFinite(Number(d.personnelId)) && Number.isFinite(Number(d.positionId)));
   let agentHistory = {};
@@ -1420,7 +1688,6 @@ function historyView(){
     if(!agentHistory[agentId]) agentHistory[agentId] = [];
     agentHistory[agentId].push({ type: 'designation', data: d });
   });
-  // Ajouter les services d'ordre
   S.servicesOrdre.forEach(s => {
     if(s && s.personnelId && s.date) {
       const agentId = Number(s.personnelId);
@@ -1428,7 +1695,6 @@ function historyView(){
       agentHistory[agentId].push({ type: 'serviceOrdre', data: s });
     }
   });
-  // Ajouter les permissions
   S.permissions.forEach(p => {
     if(p && p.personnelId && p.debut) {
       const agentId = Number(p.personnelId);
@@ -1440,7 +1706,6 @@ function historyView(){
   let entries = Object.entries(agentHistory);
   const selectedAgent = historyAgentId != null ? A(historyAgentId) : null;
   const selectedEvents = selectedAgent ? agentHistory[Number(historyAgentId)] || [] : [];
-  // Trier les événements par date décroissante
   selectedEvents.sort((a,b) => {
     const dateA = a.type === 'designation' ? a.data.date : (a.type === 'serviceOrdre' ? a.data.date : a.data.debut);
     const dateB = b.type === 'designation' ? b.data.date : (b.type === 'serviceOrdre' ? b.data.date : b.data.debut);
@@ -1650,9 +1915,6 @@ function saveModal(type){
     let miseDisposition = status === 'AD' ? (v('mise') || 'DDPR') : '';
     let ppPositionId = status === 'PP' ? parseInt(document.getElementById('f-ppPosition').value) || null : null;
     let permissionDebut = null, permissionFin = null;
-    if(status === 'permissionnaire'){
-      // géré via un autre flow, on laisse null
-    }
     item = { id: editId || Date.now(), stationId, nom, prenom, matricule: v('matricule'), grade: v('grade'), status, miseDisposition, ppPositionId, permissionDebut, permissionFin, createdAt: new Date().toISOString() };
     S.personnel = editId ? S.personnel.map(x=>x.id==editId?item:x) : [...S.personnel, item];
   }
@@ -1712,7 +1974,6 @@ function removeItem(type,id){
 
 // ==================== FONCTIONS STATUT ====================
 function changeAgentStatus(agentId, newStatus){
-  // le user peut changer le statut
   let agent = A(agentId);
   if(!agent) return toast('Élément introuvable','error');
   if(agent.stationId !== activeStationId) return toast('Vous ne pouvez modifier que les éléments de votre unité active.','error');
@@ -2112,224 +2373,7 @@ function toast(msg, type=''){
   }, 10);
 }
 
-// ==================== PWA ====================
-let installPrompt = null;
-let installDismissed = localStorage.getItem('installDismissed') === 'true';
-const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
-let installInviteTimer = null;
-
-function isAndroid(){
-  return /android/i.test(navigator.userAgent);
-}
-function isIOS(){
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-}
-function isMacOS(){
-  return /Macintosh|MacIntel|MacPPC|Mac68K/.test(navigator.platform || navigator.userAgent) && !isIOS();
-}
-function isWindows(){
-  return /Win32|Win64|Windows|WinCE/.test(navigator.platform || '') || /Windows/.test(navigator.userAgent);
-}
-function isChromeOS(){
-  return /CrOS/.test(navigator.userAgent);
-}
-
-function showIOSInstructions(){
-  return Swal.fire({
-    title: 'Installer sur iPhone',
-    html: `
-      <div style="text-align:left;font-size:14px;line-height:1.6;">
-        <p>Pour installer l'application sur votre iPhone :</p>
-        <ol style="padding-left:20px;margin:10px 0;">
-          <li>1. Ouvrez Safari et allez sur <strong>https://deploypo.vercel.app/</strong></li>
-          <li>2. Appuyez sur l'icône <strong>Partager</strong> <span style="display:inline-block;vertical-align:middle;">${I('share-2',18)}</span></li>
-          <li>3. Faites défiler et choisissez <strong>Ajouter à l'écran d'accueil</strong></li>
-          <li>4. Confirmez en appuyant sur <strong>Ajouter</strong></li>
-        </ol>
-        <p style="margin-top:10px;color:#728198;">L'application s'installera comme une application native.</p>
-      </div>
-    `,
-    confirmButtonText: 'J\'ai compris',
-    allowOutsideClick: false
-  });
-}
-
-function showMacInstructions(){
-  return Swal.fire({
-    title: 'Installer sur Mac',
-    html: `
-      <div style="text-align:left;font-size:14px;line-height:1.6;">
-        <p>Pour installer l'application sur votre Mac :</p>
-        <ol style="padding-left:20px;margin:10px 0;">
-          <li>1. Si vous utilisez <strong>Safari</strong> : ouvrez le menu <strong>Fichier</strong>, puis choisissez <strong>Ajouter au Dock</strong> (ou <strong>Ajouter à l'écran d'accueil</strong> selon la version).</li>
-          <li>2. Si vous utilisez <strong>Chrome</strong> ou <strong>Edge</strong> : cliquez sur l'icône d'installation <span style="display:inline-block;vertical-align:middle;">${I('download',18)}</span> dans la barre d'adresse, ou ouvrez le menu du navigateur puis choisissez <strong>Installer RépartiPol</strong>.</li>
-        </ol>
-        <p style="margin-top:10px;color:#728198;">L'application s'ouvrira ensuite comme une application indépendante.</p>
-      </div>
-    `,
-    confirmButtonText: 'J\'ai compris',
-    allowOutsideClick: false
-  });
-}
-
-function triggerInstall(showSwalIfNeeded = true){
-  if(window.matchMedia('(display-mode: standalone)').matches){
-    toast('Application déjà installée.');
-    return;
-  }
-
-  // Prompt natif disponible (Android, ChromeOS, Windows avec Chrome/Edge, etc.)
-  // -> on démarre directement l'installation, sans Swal intermédiaire.
-  if(installPrompt){
-    installPrompt.prompt();
-    installPrompt.userChoice.then(choice => {
-      if(choice.outcome === 'accepted'){
-        toast('Application installée !');
-        installDismissed = true;
-        localStorage.setItem('installDismissed','true');
-        document.getElementById('installBanner').classList.remove('show');
-      } else {
-        toast('Installation refusée.','info');
-        setReminder(5);
-      }
-      installPrompt = null;
-    });
-    return;
-  }
-
-  // Cas iOS : on affiche les instructions dédiées
-  if(isIOS()){
-    showIOSInstructions();
-    return;
-  }
-
-  // Cas macOS sans prompt natif disponible (ex: Safari) : instructions dédiées
-  if(isMacOS()){
-    showMacInstructions();
-    return;
-  }
-
-  // Autres cas (Windows/ChromeOS/desktop sans prompt natif disponible, etc.)
-  if(showSwalIfNeeded){
-    Swal.fire({
-      title: 'Installer RépartiPol',
-      text: 'Utilisez la fonction d\'installation de votre navigateur ou ajoutez le site à vos favoris pour un accès rapide.',
-      icon: 'info',
-      confirmButtonText: 'OK',
-      cancelButtonText: 'Fermer',
-      showCancelButton: true
-    }).then(result => {
-      if(result.dismiss === Swal.DismissReason.cancel){
-        setReminder(5);
-      }
-    });
-  } else {
-    toast('Utilisez la fonction d\'installation de votre navigateur.');
-  }
-}
-
-// Point d'entrée unique pour le(s) bouton(s) "Installer l'application"
-// (barre latérale desktop + menu tiroir mobile) : ferme le menu mobile
-// s'il est ouvert, puis lance la logique d'installation adaptée à la plateforme.
-function installButtonClick(){
-  if(menu){ menu = false; render(); }
-  triggerInstall(false);
-}
-window.installButtonClick = installButtonClick;
-
-function showInstallInvitation(){
-  if(window.matchMedia('(display-mode: standalone)').matches) return;
-  if(localStorage.getItem('installDismissed') === 'true') return;
-  if(!shouldRemind()) return;
-
-  Swal.fire({
-    title: '📲 Installer RépartiPol',
-    text: 'Installez l\'application pour un accès rapide et hors ligne.',
-    icon: 'info',
-    confirmButtonText: 'Installer',
-    cancelButtonText: 'Fermer',
-    showCancelButton: true,
-    allowOutsideClick: false,
-    confirmButtonColor: '#1f5eff',
-    cancelButtonColor: '#6b7280'
-  }).then(result => {
-    if(result.isConfirmed){
-      // Clic sur Installer → on lance l'installation
-      triggerInstall(false);
-    } else {
-      // Clic sur Fermer → on ferme et on programme le rappel dans 5h
-      setReminder(5);
-    }
-  });
-}
-
-function setReminder(hours = 5){
-  const now = Date.now();
-  const interval = hours * 60 * 60 * 1000;
-  localStorage.setItem(INSTALL_REMINDER_KEY, String(now + interval));
-}
-
-function shouldRemind(){
-  const target = localStorage.getItem(INSTALL_REMINDER_KEY);
-  if(!target) return true;
-  return Date.now() >= parseInt(target);
-}
-
-function scheduleInstallInvitation(){
-  if(page === 'dashboard' && !window.matchMedia('(display-mode: standalone)').matches){
-    // On annule un éventuel timer déjà programmé (ex: dashboard rerendu
-    // plusieurs fois en moins de 5s, comme lors d'une recherche tapée)
-    // afin de ne jamais afficher deux invitations en double.
-    if(installInviteTimer) clearTimeout(installInviteTimer);
-    installInviteTimer = setTimeout(() => {
-      showInstallInvitation();
-    }, 5000);
-  }
-}
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  installPrompt = e;
-  if(!installDismissed && !window.matchMedia('(display-mode: standalone)').matches){
-    document.getElementById('installBanner').classList.add('show');
-  }
-});
-
-function handleInstallBanner(){
-  if(window.matchMedia('(display-mode: standalone)').matches || installDismissed){
-    document.getElementById('installBanner').classList.remove('show');
-  } else if(installPrompt){
-    document.getElementById('installBanner').classList.add('show');
-  }
-}
-
-document.getElementById('installBtn').addEventListener('click', function(){
-  if(installPrompt){
-    installPrompt.prompt();
-    installPrompt.userChoice.then(choice => {
-      if(choice.outcome === 'accepted'){
-        toast('Application installée !');
-        installDismissed = true;
-        localStorage.setItem('installDismissed','true');
-        document.getElementById('installBanner').classList.remove('show');
-      } else {
-        toast('Installation refusée.','info');
-        setReminder(5);
-      }
-      installPrompt = null;
-    });
-  } else {
-    triggerInstall(false);
-  }
-});
-
-document.getElementById('installDismiss').addEventListener('click', function(){
-  installDismissed = true;
-  localStorage.setItem('installDismissed','true');
-  document.getElementById('installBanner').classList.remove('show');
-  setReminder(5);
-});
-
+// ==================== PWA - COMPLÉMENT ====================
 function showInstallBanner(){
   if(installPrompt){
     document.getElementById('installBanner').classList.add('show');
