@@ -11,19 +11,27 @@
 <meta name="keywords" content="police, désignations, gestion de personnel, service d'ordre, commissariat, planning opérationnel">
 <meta name="author" content="RépartiPol">
 <meta name="robots" content="index, follow">
-<link rel="icon" href="https://deploypo.vercel.app/images/logo-repartipol.png" type="image/png">
-<link rel="apple-touch-icon" href="https://deploypo.vercel.app/images/logo-repartipol.png">
+
+<!-- ==================== ICÔNES ET FAVICON ==================== -->
+<link rel="icon" href="https://deploypo.vercel.app/images/launchericon-144x144.png" type="image/png">
+<link rel="apple-touch-icon" href="https://deploypo.vercel.app/images/180.png">
+
+<!-- ==================== OPEN GRAPH ==================== -->
 <meta property="og:title" content="RépartiPol · Gestion opérationnelle des services de police">
 <meta property="og:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Interface mobile-first, export PDF/WhatsApp.">
-<meta property="og:image" content="https://deploypo.vercel.app/images/banniere.png">
+<meta property="og:image" content="https://deploypo.vercel.app/images/wide-screenshoot.png">
 <meta property="og:url" content="https://deploypo.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RépartiPol">
 <meta property="og:locale" content="fr_FR">
+
+<!-- ==================== TWITTER CARD ==================== -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RépartiPol · Gestion opérationnelle des services de police">
-<meta name="twitter:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Mobile-first, export PDF/WhatsApp.">
-<meta name="twitter:image" content="https://deploypo.vercel.app/images/banniere.png">
+<meta name="twitter:description" content="Planifiez les désignations, gérez le personnel, les repos, les permissions et les missions de service d'ordre. Interface mobile-first, export PDF/WhatsApp.">
+<meta name="twitter:image" content="https://deploypo.vercel.app/images/wide-screenshoot.png">
+
+<!-- ==================== PWA / THÈME ==================== -->
 <meta name="theme-color" content="#0e2341">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -290,11 +298,7 @@ function isStale(agentId, positionId, dateStr){
   return diff >= 5;
 }
 
-// ==================== PWA - GESTION D'INSTALLATION ====================
-let installPrompt = null;
-let installDismissed = localStorage.getItem('installDismissed') === 'true';
-const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
-let installInviteTimer = null;
+// ==================== PWA - DÉTECTION AMÉLIORÉE ====================
 
 function isIOS(){
   return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -316,19 +320,131 @@ function isStandalone(){
 }
 
 function getDeviceType(){
-  if(isIOS()) return 'iPhone/iPad';
-  if(isAndroid()) return 'Téléphone';
-  if(isMacOS()) return 'ordinateur';
-  if(isWindows()) return 'ordinateur';
-  if(isChromeOS()) return 'ordinateur';
+  const isTablet = /iPad|Android(?!.*Mobile)|Tablet|Silk/i.test(navigator.userAgent) || 
+                   (window.innerWidth >= 768 && window.innerWidth <= 1366 && 
+                    (navigator.userAgent.includes('Android') || navigator.userAgent.includes('iPad')));
+  
+  const isPhone = /iPhone|Android.*Mobile|iPod|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent) && !isTablet;
+  
+  const isDesktop = !isPhone && !isTablet && 
+                   (isMacOS() || isWindows() || isChromeOS() || 
+                    /Linux/i.test(navigator.userAgent) || 
+                    /Macintosh/i.test(navigator.userAgent) && !/iPad|iPhone/i.test(navigator.userAgent));
+  
+  if(isTablet) return 'tablette';
+  if(isPhone) return 'téléphone';
+  if(isDesktop) return 'ordinateur';
+  
+  if(/Android/i.test(navigator.userAgent)) return 'téléphone';
+  if(/iPad|iPhone|iPod/i.test(navigator.userAgent)) return isTablet ? 'tablette' : 'téléphone';
+  
   return 'appareil';
 }
 
 function getInstallMessage(){
-  if(isStandalone()) return '';
+  if(isStandalone()) return 'Application installée';
   const device = getDeviceType();
   return `Installer RépartiPol sur votre ${device}`;
 }
+
+function triggerInstallFromLogin(e){
+  if(e) e.preventDefault();
+  
+  if(isStandalone()){
+    toast('Application déjà installée.');
+    return;
+  }
+  
+  if(installPrompt){
+    console.log('[PWA] Installation native depuis le formulaire');
+    installPrompt.prompt();
+    installPrompt.userChoice.then((choiceResult) => {
+      if(choiceResult.outcome === 'accepted') {
+        console.log('[PWA] Installation acceptée');
+        installDismissed = true;
+        localStorage.setItem('installDismissed', 'true');
+        document.getElementById('installBanner').classList.remove('show');
+        toast('Application installée avec succès');
+      } else {
+        console.log('[PWA] Installation refusée');
+        setReminder(5);
+      }
+      installPrompt = null;
+    });
+    return;
+  }
+  
+  const device = getDeviceType();
+  
+  if(device === 'tablette' || device === 'téléphone'){
+    if(isIOS()){
+      showIOSInstructions();
+    } else if(isAndroid()){
+      Swal.fire({
+        title: `Installer sur ${device === 'tablette' ? 'tablette' : 'téléphone'}`,
+        html: `
+          <div style="text-align:left;font-size:14px;line-height:1.6;">
+            <p>Pour installer l'application :</p>
+            <ol style="padding-left:20px;margin:10px 0;">
+              <li>1. Ouvrez le menu du navigateur (⋮ ou ⚙️)</li>
+              <li>2. Choisissez <strong>"Installer l'application"</strong></li>
+              <li>3. Confirmez en appuyant sur <strong>"Installer"</strong></li>
+            </ol>
+            <p style="margin-top:10px;color:#728198;">L'application s'installera comme une application native.</p>
+          </div>
+        `,
+        confirmButtonText: 'J\'ai compris',
+        cancelButtonText: 'Rappeler plus tard',
+        showCancelButton: true,
+        confirmButtonColor: '#1f5eff'
+      }).then(result => {
+        if(result.dismiss === Swal.DismissReason.cancel){
+          setReminder(5);
+        }
+      });
+    } else {
+      Swal.fire({
+        title: 'Installer l\'application',
+        text: `Utilisez la fonction "Ajouter à l'écran d'accueil" de votre navigateur.`,
+        icon: 'info',
+        confirmButtonText: 'OK',
+        showCancelButton: false,
+        confirmButtonColor: '#1f5eff'
+      });
+    }
+  } else {
+    if(isMacOS()){
+      showMacInstructions();
+    } else {
+      Swal.fire({
+        title: 'Installer sur ordinateur',
+        html: `
+          <div style="text-align:left;font-size:14px;line-height:1.6;">
+            <p>Pour installer l'application :</p>
+            <ul style="padding-left:20px;margin:10px 0;">
+              <li>• Sur <strong>Chrome/Edge</strong> : cliquez sur l'icône d'installation dans la barre d'adresse</li>
+              <li>• Sur <strong>Safari</strong> : menu Fichier → Ajouter au Dock</li>
+            </ul>
+            <p style="margin-top:10px;color:#728198;">L'application s'ouvrira comme une application indépendante.</p>
+          </div>
+        `,
+        confirmButtonText: 'J\'ai compris',
+        cancelButtonText: 'Rappeler plus tard',
+        showCancelButton: true,
+        confirmButtonColor: '#1f5eff'
+      }).then(result => {
+        if(result.dismiss === Swal.DismissReason.cancel){
+          setReminder(5);
+        }
+      });
+    }
+  }
+}
+
+let installPrompt = null;
+let installDismissed = localStorage.getItem('installDismissed') === 'true';
+const INSTALL_REMINDER_KEY = 'repartipol-install-reminder';
+let installInviteTimer = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -363,6 +479,7 @@ function triggerInstall(showSwalIfNeeded = true){
         installDismissed = true;
         localStorage.setItem('installDismissed', 'true');
         document.getElementById('installBanner').classList.remove('show');
+        toast('Application installée avec succès');
       } else {
         console.log('[PWA] Installation refusée');
         setReminder(5);
@@ -372,25 +489,21 @@ function triggerInstall(showSwalIfNeeded = true){
     return;
   }
 
-  if(isIOS()){
-    showIOSInstructions();
-    return;
-  }
-
-  if(isMacOS()){
-    showMacInstructions();
-    return;
-  }
-
+  const device = getDeviceType();
+  
   if(showSwalIfNeeded){
-    if(isAndroid()){
+    if(isIOS()){
+      showIOSInstructions();
+    } else if(isMacOS()){
+      showMacInstructions();
+    } else if(device === 'tablette' || device === 'téléphone'){
       Swal.fire({
-        title: 'Installer RépartiPol',
+        title: `Installer sur ${device}`,
         html: `
           <div style="text-align:left;font-size:14px;line-height:1.6;">
-            <p>Pour installer l'application sur votre téléphone :</p>
+            <p>Pour installer l'application :</p>
             <ol style="padding-left:20px;margin:10px 0;">
-              <li>1. Ouvrez le menu Chrome (⋮ en haut à droite)</li>
+              <li>1. Ouvrez le menu du navigateur</li>
               <li>2. Choisissez <strong>"Installer l'application"</strong></li>
               <li>3. Confirmez en appuyant sur <strong>"Installer"</strong></li>
             </ol>
@@ -408,7 +521,7 @@ function triggerInstall(showSwalIfNeeded = true){
       });
     } else {
       Swal.fire({
-        title: 'Installer RépartiPol',
+        title: 'Installer sur ordinateur',
         text: 'Utilisez la fonction d\'installation de votre navigateur ou ajoutez le site à vos favoris pour un accès rapide.',
         icon: 'info',
         confirmButtonText: 'OK',
@@ -504,11 +617,11 @@ function showMacInstructions(){
     html: `
       <div style="text-align:left;font-size:14px;line-height:1.6;">
         <p>Pour installer l'application sur votre Mac :</p>
-        <ol style="padding-left:20px;margin:10px 0;">
-          <li>1. Si vous utilisez <strong>Safari</strong> : ouvrez le menu <strong>Fichier</strong>, puis choisissez <strong>Ajouter au Dock</strong>.</li>
-          <li>2. Si vous utilisez <strong>Chrome</strong> ou <strong>Edge</strong> : cliquez sur l'icône d'installation dans la barre d'adresse, ou ouvrez le menu du navigateur puis choisissez <strong>Installer RépartiPol</strong>.</li>
-        </ol>
-        <p style="margin-top:10px;color:#728198;">L'application s'ouvrira ensuite comme une application indépendante.</p>
+        <ul style="padding-left:20px;margin:10px 0;">
+          <li>• Sur <strong>Safari</strong> : menu Fichier → Ajouter au Dock</li>
+          <li>• Sur <strong>Chrome/Edge</strong> : cliquez sur l'icône d'installation dans la barre d'adresse</li>
+        </ul>
+        <p style="margin-top:10px;color:#728198;">L'application s'ouvrira comme une application indépendante.</p>
       </div>
     `,
     confirmButtonText: 'J\'ai compris',
@@ -634,6 +747,8 @@ window.removeServiceOrdre = removeServiceOrdre;
 window.saveServiceOrdre = saveServiceOrdre;
 window.getDeviceType = getDeviceType;
 window.getInstallMessage = getInstallMessage;
+window.triggerInstallFromLogin = triggerInstallFromLogin;
+window.triggerInstall = triggerInstall;
 
 // ==================== RENDU ====================
 function render(){
@@ -667,11 +782,10 @@ function render(){
 
 function loginPage(){
   const installMsg = getInstallMessage();
-  const deviceType = getDeviceType();
   return `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fb;padding:20px;font-family:'DM Sans',sans-serif;">
     <div style="max-width:400px;width:100%;background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.08);">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
-        <img src="https://deploypo.vercel.app/images/logo-repartipol.png" alt="RépartiPol" 
+        <img src="https://deploypo.vercel.app/images/launchericon-512x512.png" alt="RépartiPol" 
              style="width:48px;height:48px;border-radius:14px;object-fit:contain;background:#fff;padding:4px;flex-shrink:0;">
         <div><b style="font-size:22px;font-family:'Manrope',sans-serif;">RépartiPol</b><div style="font-size:13px;color:#728198;">Organisation opérationnelle</div></div>
       </div>
@@ -687,7 +801,7 @@ function loginPage(){
         <button type="submit" style="width:100%;padding:14px;background:#1f5eff;color:#fff;border:none;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 12px rgba(31,94,255,.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''">Se connecter</button>
       </form>
       <div style="margin-top:16px;font-size:13px;color:#1f5eff;text-align:center;">
-        <a href="#" onclick="event.preventDefault();triggerInstall(true);" style="color:#1f5eff;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <a href="#" onclick="event.preventDefault();triggerInstallFromLogin(event);" style="color:#1f5eff;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
           ${I('download',16)} ${installMsg || 'Installer RépartiPol'}
         </a>
       </div>
@@ -699,7 +813,7 @@ function shell(){
   return `<div class="app">
     <aside class="sidebar">
       <div class="flex items-center gap-3 px-2 pb-6 border-b border-white/10">
-  <img src="https://deploypo.vercel.app/images/logo-repartipol.png" alt="RépartiPol" 
+  <img src="https://deploypo.vercel.app/images/launchericon-512x512.png" alt="RépartiPol" 
        class="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 object-contain rounded-xl bg-white/10 p-1 flex-shrink-0">
   <div>
     <b class="block text-white font-display text-base md:text-lg lg:text-xl">RépartiPol</b>
@@ -749,7 +863,7 @@ function topbar(){
 
   return `<header class="h-[72px] lg:h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 lg:px-9 sticky top-0 z-20">
     <div class="mobile flex items-center gap-2">
-      <img src="https://deploypo.vercel.app/images/logo-repartipol.png" alt="RépartiPol" 
+      <img src="https://deploypo.vercel.app/images/launchericon-512x512.png" alt="RépartiPol" 
            class="w-9 h-9 md:w-10 md:h-10 object-contain rounded-xl bg-white/10 p-1 flex-shrink-0">
       <div><b class="font-display">RépartiPol</b><small class="block text-[10px] text-slate-400">${label}</small></div>
     </div>
@@ -2390,24 +2504,6 @@ if('serviceWorker' in navigator && window.location.protocol !== 'file:'){
       .catch(err => console.error('Erreur SW:', err));
   });
 }
-
-(function(){
-  const m = {
-    name: 'RépartiPol',
-    short_name: 'RépartiPol',
-    start_url: '.',
-    display: 'standalone',
-    background_color: '#f4f7fb',
-    theme_color: '#0e2341',
-    icons: [
-      { src: "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e2341"/><path d="M24 8l-6 3.3v4.6c0 4 2.6 7.8 6 9.2 3.4-1.4 6-5.2 6-9.2v-4.6L24 8z" fill="#fff" opacity=".9"/><path d="M19.5 22.5l3 3 4.5-4.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'), sizes:"192x192", type:"image/svg+xml" }
-    ]
-  };
-  const link = document.createElement('link');
-  link.rel = 'manifest';
-  link.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(m));
-  document.head.appendChild(link);
-})();
 
 try {
   render();
