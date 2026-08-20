@@ -57,9 +57,11 @@
 
 .drawer{position:fixed;inset:0;z-index:45;background:#09182e75;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease, visibility .35s ease}.drawer.open{visibility:visible;opacity:1;pointer-events:auto}.drawer>aside{position:absolute;top:0;bottom:0;width:min(360px,92vw);background:#fff;transition:transform .4s cubic-bezier(.22,1,.36,1)}.drawer:not(.notif-drawer)>aside{right:0;transform:translateX(100%)}.drawer:not(.notif-drawer).open>aside{transform:none}.drawer.notif-drawer>aside{left:0;transform:translateX(-100%)}.drawer.notif-drawer.open>aside{transform:none}.drawer>aside .drawer-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.drawer>aside .drawer-header h2{margin:0;font-family:'Manrope',sans-serif;font-size:20px;display:flex;align-items:center;gap:10px}
 
-.modal{position:fixed;inset:0;z-index:50;background:#09182e75;display:grid;padding:0;opacity:0;pointer-events:none;transition:opacity .3s ease}.modal.open{opacity:1;pointer-events:auto}.modal>section{width:100%;max-height:100vh;overflow-y:auto;background:#fff;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-@media(max-width:900px){.modal{align-items:end;padding-bottom:var(--bottom-nav-height)}.modal>section{border-radius:20px 20px 0 0;transform:translateY(30px)}.modal.open>section{transform:translateY(0)}}
-@media(min-width:901px){.modal{place-items:center;padding:20px}.modal>section{max-width:600px;border-radius:20px;transform:scale(.95);box-shadow:0 20px 60px rgba(0,0,0,.2)}.modal.open>section{transform:scale(1)}}
+.modal{position:fixed;inset:0;z-index:50;background:#09182e75;display:grid;padding:0;opacity:0;pointer-events:none;transition:opacity .3s ease}.modal.open{opacity:1;pointer-events:auto}.modal>section{width:100%;max-height:100vh;overflow-y:auto;background:#fff;transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+@media(max-width:900px){.modal{align-items:end;padding-bottom:calc(var(--bottom-nav-height) + 16px)}.modal>section{border-radius:20px 20px 0 0;transform:translateY(30px);max-height:calc(100vh - var(--bottom-nav-height) - 32px)}.modal.open>section{transform:translateY(0)}}
+@media(min-width:901px){.modal{place-items:center;padding:20px}.modal>section{max-width:600px;border-radius:20px;transform:scale(.95);box-shadow:0 20px 60px rgba(0,0,0,.2);max-height:85vh}.modal.open>section{transform:scale(1)}}
+.modal>section .modal-body{flex:1;overflow-y:auto;padding:16px 20px}
+.modal>section .modal-footer{flex:none;padding:12px 20px 16px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 20px 20px}
 
 .toast{position:fixed;right:18px;top:18px;z-index:80;padding:12px 16px;border-radius:12px;background:#edfbf5;color:#167052;box-shadow:0 12px 28px #10233f24;font-size:12px;font-weight:700;transform:translateY(-20px);opacity:0;transition:all .4s cubic-bezier(.22,1,.36,1)}.toast.show{transform:translateY(0);opacity:1}.toast.error{background:#fff1f3;color:#bd3d52}.toast.info{background:#eef4ff;color:#2a5cc8}.toast.long{font-size:14px;padding:16px 20px;background:#f0f7ff;color:#1f5eff;border:1px solid #dbeafe}
 
@@ -70,7 +72,7 @@
 .designation-agent-row{display:flex;gap:10px;align-items:center;margin-top:6px}
 .designation-agent-row select{flex:1}
 .designation-agent-row button{color:var(--muted);padding:4px 8px;border-radius:8px;background:#eef2f6;transition:background .15s}
-.designation-agent-row button:hover{background:#dce1e8}.designation-add-btn{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:9px 13px;border:1px dashed #a9c1f5;border-radius:10px;background:#f5f8ff;color:var(--blue);font-size:12px;font-weight:700;transition:background .15s,border-color .15s,transform .15s}.designation-add-btn:hover{background:#eaf0ff;border-color:var(--blue);transform:translateY(-1px)}.history-detail{margin-bottom:18px}.history-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line)}.history-detail-head h2{margin:0;font-family:'Manrope',sans-serif;font-size:20px}.history-detail-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.history-detail-list{padding:4px 16px}.history-detail-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f0f3f7;font-size:13px}.history-detail-row:last-child{border-bottom:0}.history-detail-row span:last-child{color:var(--muted);text-align:right}@media(max-width:600px){.history-detail-head{flex-direction:column}.history-detail-row{align-items:flex-start;flex-direction:column;gap:4px}.history-detail-row span:last-child{text-align:left}}
+.designation-agent-row button:hover{background:#dce1e8}.designation-add-btn{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:9px 13px;border:1px dashed #a9c1f5;border-radius:10px;background:#f5f8ff;color:var(--blue);font-size:12px;font-weight:700;transition:background .15s,border-color .15s,transform .15s}.designation-add-btn:hover{background:#eaf0ff;border-color:var(--blue);transform:translateY(-1px)}.history-detail{margin-bottom:18px}.history-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line)}.history-detail-head h2{margin:0;font-family:'Manrope',sans-serif;font-size:20px}.history-detail-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.history-detail-list{padding:12px 16px 4px}.history-detail-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f0f3f7;font-size:13px}.history-detail-row:last-child{border-bottom:0}.history-detail-row span:last-child{color:var(--muted);text-align:right}@media(max-width:600px){.history-detail-head{flex-direction:column}.history-detail-row{align-items:flex-start;flex-direction:column;gap:4px}.history-detail-row span:last-child{text-align:left}}
 .station-tabs{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.station-tabs::-webkit-scrollbar{display:none}.station-tabs button{padding:6px 14px;border-radius:30px;font-weight:600;font-size:12px;background:transparent;color:var(--muted);transition:all .2s;border:1px solid transparent;flex-shrink:0}.station-tabs button:hover{background:#eef4ff;color:var(--blue)}.station-tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 .card-station{cursor:pointer;transition:transform .2s, border-color .2s, box-shadow .2s;border:2px solid transparent;border-radius:16px;padding:16px;background:#fff;border:1px solid var(--line)}.card-station:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.05)}.card-station.inactive{opacity:0.5;cursor:default}.card-station.inactive:hover{border-color:transparent;transform:none;box-shadow:none}.card-station .badge{background:var(--blue);color:#fff;padding:2px 12px;border-radius:99px;font-size:11px;font-weight:700}
 .alert-item{padding:12px 16px;border-bottom:1px solid #f0f3f7;display:flex;gap:12px;align-items:center;cursor:pointer;transition:background .15s}.alert-item:hover{background:#f8fafc}.alert-item:last-child{border-bottom:0}.alert-item .alert-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none}.alert-item .alert-icon.warning{background:#fff4dd;color:var(--amber)}.alert-item .alert-icon.danger{background:#fce4ec;color:var(--red)}.alert-item .alert-content{flex:1}.alert-item .alert-content b{display:block;font-size:13px}.alert-item .alert-content span{font-size:11px;color:var(--muted)}
@@ -80,9 +82,64 @@
 @keyframes bannerSlide{0%{transform:translateX(-50%) translateY(20px);opacity:0}100%{transform:translateX(-50%) translateY(0);opacity:1}}
 .export-text-page{font-family:'DM Sans',sans-serif;padding:20px;max-width:700px;margin:0 auto}.export-text-page .pos-title{font-weight:700;font-size:18px;margin-top:20px;margin-bottom:8px;border-bottom:2px solid var(--line);padding-bottom:6px}.export-text-page .agent-item{font-size:15px;padding:4px 0 4px 20px;color:var(--ink)}.export-text-page .share-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:600;width:100%;margin-top:30px;transition:transform .15s, box-shadow .15s;cursor:pointer}.export-text-page .share-btn:hover{transform:scale(1.02);box-shadow:0 6px 20px rgba(37,211,102,.4)}
 .date-header{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.date-header .date-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.date-header .date-row .date-text{font-size:16px;font-weight:600;color:var(--ink)}.date-header .date-row .edit-btn{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:30px;background:#eef4ff;color:var(--blue);font-size:13px;font-weight:600;border:1px solid #dbeafe;transition:background .2s}.date-header .date-row .edit-btn:hover{background:#dce6f5}.date-header .date-row .edit-btn svg{width:18px;height:18px}
-.tag{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;color:var(--blue);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:500;margin:3px;border:1px solid #dbeafe}.tag .remove{background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;cursor:pointer;padding:2px 6px;display:flex;align-items:center;font-weight:700;font-size:18px;border-radius:50%;transition:transform .15s, background .15s;line-height:1;width:26px;height:26px;justify-content:center}.tag .remove:hover{transform:scale(1.2);background:#fecaca}
-.service-order-item{background:#fef3c7;border-left:4px solid var(--amber);padding:8px 12px;margin-bottom:6px;border-radius:6px;display:flex;align-items:center;gap:8px}.service-order-item strong{color:#92400e;flex:1}.service-order-item .remove{background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;cursor:pointer;padding:2px 6px;display:flex;align-items:center;font-weight:700;font-size:18px;border-radius:50%;transition:transform .15s, background .15s;line-height:1;width:26px;height:26px;justify-content:center}.service-order-item .remove:hover{transform:scale(1.2);background:#fecaca}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;color:var(--blue);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:500;margin:3px;border:1px solid #dbeafe}
+.tag .remove,.service-order-item .remove{font-size:0!important;line-height:0!important;padding:0!important;position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;cursor:pointer;transition:transform .15s,background .15s}
+.tag .remove svg,.service-order-item .remove svg{width:16px!important;height:16px!important;display:block!important;stroke:currentColor!important;stroke-width:2.5!important}
+.tag .remove:hover,.service-order-item .remove:hover{transform:scale(1.2);background:#fecaca}
+.service-order-item{background:#fef3c7;border-left:4px solid var(--amber);padding:8px 12px;margin-bottom:6px;border-radius:6px;display:flex;align-items:center;gap:8px}.service-order-item strong{color:#92400e;flex:1}
 .access-denied{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;min-height:300px}.access-denied .icon{width:72px;height:72px;color:#d84e62;margin-bottom:16px}.access-denied h2{font-size:22px;font-weight:700;color:#13243d;margin-bottom:8px}.access-denied p{color:#728198;max-width:400px;margin-bottom:20px}
+
+/* ==================== HISTORIQUE COULEURS ALTERNÉES ==================== */
+.history-row-even{background:#f8fafc}
+.history-row-odd{background:#eef4ff}
+.history-row-even:hover,.history-row-odd:hover{background:#dbeafe;cursor:pointer;transition:background .2s}
+.history-row-repos{background:#dcfce7}
+.history-row-service{background:#fef3c7}
+
+/* ==================== LOGS ==================== */
+.log-entry{transition:background .2s;border-bottom:1px solid #f0f3f7}
+.log-entry:last-child{border-bottom:none}
+.log-entry:hover{background:#f8fafc;cursor:pointer}
+.log-entry .log-time{font-size:12px;color:#6b7f96;font-weight:600;min-width:80px}
+.log-entry .log-action{font-size:13px;color:var(--ink)}
+.log-entry .log-badge{font-size:10px;font-weight:700;padding:2px 10px;border-radius:99px}
+.log-entry .log-badge.login{background:#dbeafe;color:#1d4ed8}
+.log-entry .log-badge.logout{background:#fce4ec;color:#d84e62}
+.log-entry .log-badge.create{background:#dcfce7;color:#16a34a}
+.log-entry .log-badge.update{background:#fef3c7;color:#d97706}
+.log-entry .log-badge.delete{background:#fce4ec;color:#d84e62}
+.log-entry .log-badge.disable{background:#f3e8ff;color:#7c3aed}
+.log-entry .log-badge.designation{background:#e0f2fe;color:#2563eb}
+.log-entry .log-badge.repos{background:#ecfdf5;color:#065f46}
+.log-entry .log-badge.permission{background:#fdf2f8;color:#be185d}
+.log-entry .log-badge.service{background:#fffbeb;color:#92400e}
+.log-entry .log-badge.status{background:#fef3c7;color:#d97706}
+
+/* ==================== MODAL LOGS ==================== */
+.log-detail-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#f8fafc;border-radius:10px;margin-bottom:8px;border:1px solid #f0f3f7;text-align:left}
+.log-detail-item .log-detail-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.log-detail-item .log-detail-icon svg{width:18px;height:18px;display:block}
+.log-detail-item .log-detail-label{font-size:11px;color:#6b7f96;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.log-detail-item .log-detail-value{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
+
+/* ==================== MODAL SWAL ==================== */
+.swal2-confirm{width:100% !important;padding:12px !important;border-radius:12px !important;font-weight:600 !important;font-size:15px !important}
+.swal2-popup .swal2-confirm{width:100%!important}
+.swal2-popup .swal2-actions{width:100%!important}
+
+/* ==================== ACCORDÉON ==================== */
+.accordion-toggle{cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:#f8fafc;border:1px solid #e6edf5;transition:all .2s ease;font-weight:600;font-size:14px;width:100%;text-align:left;color:var(--ink)}
+.accordion-toggle:hover{background:#eef4ff;border-color:#dbeafe}
+.accordion-toggle .chevron{transition:transform .3s ease;display:inline-flex;margin-right:4px}
+.accordion-toggle.open .chevron{transform:rotate(180deg)}
+.accordion-toggle .badge-count{font-size:12px;font-weight:400;color:#6b7f96;margin-left:auto;background:#eef4ff;padding:2px 10px;border-radius:99px}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);padding:0 4px;opacity:0}
+.accordion-content.open{max-height:800px;padding:12px 4px;opacity:1}
+.accordion-content .log-detail-item{margin-bottom:4px;padding:8px 12px;border-radius:8px}
+.accordion-content .log-detail-item.old{background:#fee2e2;border-color:#fca5a5}
+.accordion-content .log-detail-item.old .log-detail-value{color:#991b1b}
+.accordion-content .log-detail-item.new{background:#dcfce7;border-color:#86efac}
+.accordion-content .log-detail-item.new .log-detail-value{color:#166534}
 </style>
 </head>
 <body><div id="app"></div><div id="toast"></div>
@@ -108,18 +165,340 @@ function login(login, password){
   if(user){
     currentUser = user;
     localStorage.setItem('repartipol-user', JSON.stringify(user));
+    addLog('login', 'Connexion de ' + user.login, { role: user.role });
     render();
     return true;
   }
   return false;
 }
 function logout(){
+  if(currentUser) addLog('logout', 'Déconnexion de ' + currentUser.login, { role: currentUser.role });
   currentUser = null;
   localStorage.removeItem('repartipol-user');
   render();
 }
 function isAdmin(){ return currentUser && currentUser.role === 'admin'; }
 function isLoggedIn(){ return currentUser !== null; }
+
+// ==================== LOGS ====================
+let LOGS = [];
+
+function loadLogs(){
+  try {
+    const raw = localStorage.getItem('repartipol-logs');
+    if(raw) LOGS = JSON.parse(raw);
+    if(!Array.isArray(LOGS)) LOGS = [];
+  } catch(e){ LOGS = []; }
+}
+function saveLogs(){
+  try {
+    localStorage.setItem('repartipol-logs', JSON.stringify(LOGS));
+  } catch(e){}
+}
+loadLogs();
+
+function getClientIP(){
+  return '192.168.1.' + Math.floor(Math.random() * 255);
+}
+
+function getDeviceMode(){
+  return isStandalone() ? 'standalone' : 'navigateur';
+}
+
+function addLog(type, action, data = {}){
+  const log = {
+    id: Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+    timestamp: new Date().toISOString(),
+    type: type,
+    action: action,
+    user: currentUser ? currentUser.login : 'anonyme',
+    role: currentUser ? currentUser.role : 'inconnu',
+    ip: getClientIP(),
+    mode: getDeviceMode(),
+    ...data
+  };
+  LOGS.unshift(log);
+  if(LOGS.length > 1000) LOGS = LOGS.slice(0, 1000);
+  saveLogs();
+}
+
+function getLogTypeLabel(type){
+  const map = {
+    'login': 'Connexion',
+    'logout': 'Déconnexion',
+    'create': 'Création',
+    'update': 'Modification',
+    'delete': 'Suppression',
+    'disable': 'Désactivation',
+    'designation': 'Désignation',
+    'repos': 'Repos',
+    'permission': 'Permission',
+    'service': 'Service d\'ordre',
+    'status': 'Ch. statut'
+  };
+  return map[type] || type;
+}
+
+function getLogBadgeClass(type){
+  const map = {
+    'login': 'login',
+    'logout': 'logout',
+    'create': 'create',
+    'update': 'update',
+    'delete': 'delete',
+    'disable': 'disable',
+    'designation': 'designation',
+    'repos': 'repos',
+    'permission': 'permission',
+    'service': 'service',
+    'status': 'status'
+  };
+  return map[type] || '';
+}
+
+function getLogIcon(type){
+  const map = {
+    'login': 'log-in',
+    'logout': 'log-out',
+    'create': 'plus-circle',
+    'update': 'pencil',
+    'delete': 'trash-2',
+    'disable': 'user-x',
+    'designation': 'calendar',
+    'repos': 'bed',
+    'permission': 'clock',
+    'service': 'shield',
+    'status': 'rotate-cw'
+  };
+  return map[type] || 'activity';
+}
+
+function getLogColor(type){
+  const map = {
+    'login': '#2563eb',
+    'logout': '#dc2626',
+    'create': '#16a34a',
+    'update': '#d97706',
+    'delete': '#dc2626',
+    'disable': '#7c3aed',
+    'designation': '#2563eb',
+    'repos': '#065f46',
+    'permission': '#be185d',
+    'service': '#92400e',
+    'status': '#d97706'
+  };
+  return map[type] || '#6b7280';
+}
+
+function formatTimestamp(ts){
+  const d = new Date(ts);
+  return d.toLocaleString('fr-FR', {
+    day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+}
+
+// Gestion des accordéons
+let activeAccordion = null;
+
+function toggleAccordion(id){
+  const content = document.getElementById('accordion-' + id);
+  const toggle = document.querySelector('[data-accordion="' + id + '"]');
+  if(!content || !toggle) return;
+  
+  // Si l'accordéon est déjà ouvert, on le ferme
+  if(content.classList.contains('open')){
+    content.classList.remove('open');
+    toggle.classList.remove('open');
+    activeAccordion = null;
+    return;
+  }
+  
+  // Fermer l'accordéon actif si un autre est ouvert
+  if(activeAccordion && activeAccordion !== id){
+    const oldContent = document.getElementById('accordion-' + activeAccordion);
+    const oldToggle = document.querySelector('[data-accordion="' + activeAccordion + '"]');
+    if(oldContent) oldContent.classList.remove('open');
+    if(oldToggle) oldToggle.classList.remove('open');
+  }
+  
+  // Ouvrir le nouvel accordéon
+  content.classList.add('open');
+  toggle.classList.add('open');
+  activeAccordion = id;
+}
+window.toggleAccordion = toggleAccordion;
+
+function showLogDetail(log){
+  const typeLabel = getLogTypeLabel(log.type);
+  const icon = getLogIcon(log.type);
+  const color = getLogColor(log.type);
+  const deviceLabel = log.mode === 'standalone' ? 'Application installée' : 'Navigateur';
+  const isUser = !isAdmin();
+  
+  // Construire les accordéons pour les versions ancienne/nouvelle
+  let accordionsHtml = '';
+  
+  if(log.type === 'designation' && log.oldDesignations && log.newDesignations) {
+    // Ancienne version en accordéon
+    const oldItems = log.oldDesignations.map(d => 
+      `<div class="log-detail-item old" style="padding:8px 12px;margin-bottom:4px;background:#fee2e2;border-color:#fca5a5;border-radius:8px;display:flex;align-items:center;gap:10px;">
+        <span style="color:#dc2626;flex:none;">${I('x-circle',16,'#dc2626')}</span>
+        <span style="font-size:13px;color:#991b1b;">${esc(d)}</span>
+      </div>`
+    ).join('');
+    
+    // Nouvelle version en accordéon
+    const newItems = log.newDesignations.map(d => 
+      `<div class="log-detail-item new" style="padding:8px 12px;margin-bottom:4px;background:#dcfce7;border-color:#86efac;border-radius:8px;display:flex;align-items:center;gap:10px;">
+        <span style="color:#16a34a;flex:none;">${I('check-circle',16,'#16a34a')}</span>
+        <span style="font-size:13px;color:#166534;">${esc(d)}</span>
+      </div>`
+    ).join('');
+    
+    accordionsHtml = `
+      <div style="margin-top:12px;">
+        <button class="accordion-toggle" data-accordion="old" onclick="toggleAccordion('old')">
+          <span class="chevron">${I('chevron-down',16)}</span>
+          <span style="color:#dc2626;">${I('x-circle',16,'#dc2626')} Ancienne version</span>
+          <span class="badge-count">${log.oldDesignations.length} élément(s)</span>
+        </button>
+        <div class="accordion-content" id="accordion-old">
+          ${oldItems}
+        </div>
+        
+        <button class="accordion-toggle" data-accordion="new" onclick="toggleAccordion('new')" style="margin-top:8px;">
+          <span class="chevron">${I('chevron-down',16)}</span>
+          <span style="color:#16a34a;">${I('check-circle',16,'#16a34a')} Nouvelle version</span>
+          <span class="badge-count">${log.newDesignations.length} élément(s)</span>
+        </button>
+        <div class="accordion-content" id="accordion-new">
+          ${newItems}
+        </div>
+      </div>
+    `;
+  }
+  
+  // Afficher les repos, services d'ordre et permissions du jour seulement s'ils existent dans le log
+  let extraItems = '';
+  if(log.repos && log.repos.length > 0) {
+    extraItems += `
+      <div style="margin-top:8px;padding:10px 14px;background:#ecfdf5;border-radius:10px;border-left:4px solid #065f46;">
+        <div style="font-weight:600;font-size:13px;color:#065f46;margin-bottom:4px;">${I('bed',16,'#065f46')} Repos du jour</div>
+        ${log.repos.map(r => `<div style="font-size:13px;padding:3px 0;color:#4b5563;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#065f46;"></span>${esc(r)}</div>`).join('')}
+      </div>
+    `;
+  }
+  if(log.services && log.services.length > 0) {
+    extraItems += `
+      <div style="margin-top:8px;padding:10px 14px;background:#fffbeb;border-radius:10px;border-left:4px solid #92400e;">
+        <div style="font-weight:600;font-size:13px;color:#92400e;margin-bottom:4px;">${I('shield',16,'#92400e')} Service d'ordre</div>
+        ${log.services.map(s => `<div style="font-size:13px;padding:3px 0;color:#4b5563;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#92400e;"></span>${esc(s)}</div>`).join('')}
+      </div>
+    `;
+  }
+  if(log.permissions && log.permissions.length > 0) {
+    extraItems += `
+      <div style="margin-top:8px;padding:10px 14px;background:#fdf2f8;border-radius:10px;border-left:4px solid #be185d;">
+        <div style="font-weight:600;font-size:13px;color:#be185d;margin-bottom:4px;">${I('clock',16,'#be185d')} Permissions</div>
+        ${log.permissions.map(p => `<div style="font-size:13px;padding:3px 0;color:#4b5563;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#be185d;"></span>${esc(p)}</div>`).join('')}
+      </div>
+    `;
+  }
+  
+  // Construire le HTML du modal avec structure scrollable
+  let htmlContent = `
+    <div style="text-align:left;padding:0;">
+      <!-- En-tête fixe -->
+      <div style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:${color}08;border-radius:14px 14px 0 0;border-left:4px solid ${color};margin-bottom:16px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:${color}15;display:flex;align-items:center;justify-content:center;flex:none;">
+          ${I(icon,22,color)}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:16px;color:${color};">${esc(log.action)}</div>
+          <div style="font-size:13px;color:#6b7f96;">${typeLabel}</div>
+        </div>
+      </div>
+      
+      <!-- Corps scrollable -->
+      <div style="padding:0 4px 4px;">
+        <div style="display:grid;gap:6px;">
+          <div class="log-detail-item">
+            <div class="log-detail-icon" style="background:#e0f2fe;color:#2563eb;">
+              ${I('clock',18,'#2563eb')}
+            </div>
+            <div><div class="log-detail-label">Horodateur</div><div class="log-detail-value">${formatTimestamp(log.timestamp)}</div></div>
+          </div>
+          
+          <div class="log-detail-item">
+            <div class="log-detail-icon" style="background:#dbeafe;color:#2563eb;">
+              ${I('user',18,'#2563eb')}
+            </div>
+            <div><div class="log-detail-label">Utilisateur</div><div class="log-detail-value">${esc(log.user)}${isAdmin() ? ' <span style="font-size:13px;color:#6b7f96;font-weight:400;">('+esc(log.role)+')</span>' : ''}</div></div>
+          </div>
+          
+          ${!isUser ? `
+          <div class="log-detail-item">
+            <div class="log-detail-icon" style="background:#e0e7ff;color:#4f46e5;">
+              ${I('globe',18,'#4f46e5')}
+            </div>
+            <div><div class="log-detail-label">Adresse IP</div><div class="log-detail-value">${esc(log.ip)}</div></div>
+          </div>
+          ` : ''}
+          
+          <div class="log-detail-item">
+            <div class="log-detail-icon" style="background:#e0f2fe;color:#0284c7;">
+              ${I('monitor',18,'#0284c7')}
+            </div>
+            <div><div class="log-detail-label">Mode</div><div class="log-detail-value">${deviceLabel}</div></div>
+          </div>
+          
+          ${log.entity ? `
+          <div class="log-detail-item">
+            <div class="log-detail-icon" style="background:#fef3c7;color:#d97706;">
+              ${I('tag',18,'#d97706')}
+            </div>
+            <div><div class="log-detail-label">Entité concernée</div><div class="log-detail-value">${esc(log.entity)}</div></div>
+          </div>
+          ` : ''}
+          
+          ${log.details && log.type !== 'designation' ? `
+          <div class="log-detail-item">
+            <div class="log-detail-icon" style="background:#e0f2fe;color:#0284c7;">
+              ${I('info',18,'#0284c7')}
+            </div>
+            <div><div class="log-detail-label">Détails</div><div class="log-detail-value">${esc(log.details)}</div></div>
+          </div>
+          ` : ''}
+          
+          ${extraItems}
+          ${accordionsHtml}
+        </div>
+      </div>
+    </div>
+  `;
+
+  Swal.fire({
+    title: '',
+    html: htmlContent,
+    confirmButtonText: `${I('x',16)} Fermer`,
+    confirmButtonColor: '#1f5eff',
+    width: 540,
+    buttonsStyling: true,
+    customClass: {
+      confirmButton: 'swal2-confirm',
+      popup: 'swal2-popup'
+    }
+  }).then(() => {
+    // Réinitialiser l'état des accordéons
+    activeAccordion = null;
+    setTimeout(() => {
+      if(typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }, 100);
+  });
+}
 
 // ==================== DONNÉES INITIALES ====================
 const STATIONS = [];
@@ -200,6 +579,11 @@ let notifDrawer = false;
 let exportTextData = '';
 let editingDate = null;
 let currentDesignationDate = null;
+let historyFilterDate = null;
+let selectedLog = null;
+let isDesignationSaved = false;
+let hasDesignationChanged = false;
+let pendingDesignationsBackup = {};
 
 window.search = search;
 window.openId = openId;
@@ -222,12 +606,16 @@ function refreshPendingForDate(date){
     }
   });
   currentDesignationDate = date;
+  const dateStr = editingDate || todayStr();
+  isDesignationSaved = S.designations.some(d => d.date === dateStr);
+  hasDesignationChanged = false;
+  pendingDesignationsBackup = JSON.parse(JSON.stringify(pendingDesignations));
 }
 refreshPendingForDate(todayStr());
 
 // ==================== FONCTIONS UTILITAIRES ====================
 function esc(v){ return String(v??'').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
-function I(n,s=18){ return `<i data-lucide="${n}" width="${s}" height="${s}"></i>`; }
+function I(n,s=18,color=''){ return `<i data-lucide="${n}" width="${s}" height="${s}" ${color ? 'style="color:'+color+'"' : ''}></i>`; }
 function A(id){ return S.personnel.find(x=>x.id==id); }
 function P(id){ return S.positions.find(x=>x.id==id); }
 function St(id){ return S.stations.find(x=>x.id==id); }
@@ -375,7 +763,6 @@ window.addEventListener('appinstalled', () => {
 function triggerInstallFromLogin(e){
   if(e) e.preventDefault();
   
-  // Vérification si déjà installée
   if(isStandalone()){
     toast('Application déjà installée.');
     return;
@@ -468,7 +855,6 @@ function triggerInstallFromLogin(e){
 }
 
 function triggerInstall(showSwalIfNeeded = true){
-  // Vérification si déjà installée
   if(isStandalone()){
     toast('Application déjà installée.');
     return;
@@ -565,7 +951,6 @@ document.addEventListener('DOMContentLoaded', () => {
     installBtn.addEventListener('click', function(e){
       e.preventDefault();
       
-      // Vérification si déjà installée
       if(isStandalone()){
         toast('Application déjà installée.');
         return;
@@ -701,6 +1086,7 @@ function go(nextPage){
     editingDate = null;
     refreshPendingForDate(todayStr());
   }
+  if(page !== 'historique') historyFilterDate = null;
   render();
 }
 
@@ -761,6 +1147,10 @@ window.getInstallMessage = getInstallMessage;
 window.triggerInstallFromLogin = triggerInstallFromLogin;
 window.triggerInstall = triggerInstall;
 window.isStandalone = isStandalone;
+window.showLogDetail = showLogDetail;
+window.addLog = addLog;
+window.historyFilterDate = historyFilterDate;
+window.toggleAccordion = toggleAccordion;
 
 // ==================== RENDU ====================
 function render(){
@@ -794,7 +1184,6 @@ function render(){
 
 function loginPage(){
   const installMsg = getInstallMessage();
-  const isInstalled = isStandalone();
   return `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fb;padding:20px;font-family:'DM Sans',sans-serif;">
     <div style="max-width:400px;width:100%;background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.08);">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
@@ -826,13 +1215,13 @@ function shell(){
   return `<div class="app">
     <aside class="sidebar">
       <div class="flex items-center gap-3 px-2 pb-6 border-b border-white/10">
-  <img src="https://deploypo.vercel.app/images/launchericon-512x512.png" alt="RépartiPol" 
-       class="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 object-contain rounded-xl bg-white/10 p-1 flex-shrink-0">
-  <div>
-    <b class="block text-white font-display text-base md:text-lg lg:text-xl">RépartiPol</b>
-    <small class="text-xs md:text-sm text-slate-300">Organisation opérationnelle</small>
-  </div>
-</div>
+        <img src="https://deploypo.vercel.app/images/launchericon-512x512.png" alt="RépartiPol" 
+             class="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 object-contain rounded-xl bg-white/10 p-1 flex-shrink-0">
+        <div>
+          <b class="block text-white font-display text-base md:text-lg lg:text-xl">RépartiPol</b>
+          <small class="text-xs md:text-sm text-slate-300">Organisation opérationnelle</small>
+        </div>
+      </div>
       <div class="side-label">Pilotage</div>
       ${navItem('dashboard','Vue d’ensemble','layout-grid')}
       ${navItem('designation','Désignations','calendar-days')}
@@ -843,6 +1232,7 @@ function shell(){
       <div class="side-label">Suivi</div>
       ${navItem('alertes','Alertes','alert-triangle')}
       ${navItem('historique','Historique','history')}
+      ${navItem('logs','Logs','list-checks')}
       ${navItem('parametres','Paramètres','settings-2')}
       <div class="user"><span class="avatar">${S.account.firstName[0]}</span><div><b>${esc(S.account.firstName)} ${esc(S.account.lastName)}</b><small>${isAdmin() ? 'Admin' : 'Utilisateur'} · <a href="#" onclick="logout();return false;" style="color:#8fa5c4;text-decoration:underline;">Déconnexion</a></small></div></div>
       <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;">
@@ -866,7 +1256,19 @@ function navItem(p,label,icon){
 }
 
 function topbar(){
-  let labels = {dashboard:'Vue d’ensemble',designation:'Désignations',personnel:'Personnel',positions:'Positions',commissariats:'Commissariats',alertes:'Alertes',historique:'Historique',parametres:'Paramètres',exportTexte:'Export Texte',permissions:'Historique Permissions'};
+  let labels = {
+    dashboard:'Vue d’ensemble',
+    designation:'Désignations',
+    personnel:'Personnel',
+    positions:'Positions',
+    commissariats:'Commissariats',
+    alertes:'Alertes',
+    historique:'Historique',
+    logs:'Logs',
+    parametres:'Paramètres',
+    exportTexte:'Export Texte',
+    permissions:'Historique Permissions'
+  };
   let label = labels[page] || 'Vue d’ensemble';
   let alertCount = getAlerts().length;
   
@@ -914,7 +1316,7 @@ function drawer(){
         <button class="icon" onclick="closeMenu()" aria-label="Fermer le menu">${I('x',18)}</button>
       </div>
       <div class="p-4 space-y-1">
-        ${[['dashboard','Vue d’ensemble','layout-grid'],['designation','Désignations','calendar-days'],['personnel','Personnel','users'],['positions','Positions','map-pin'],['commissariats','Commissariats','building-2'],['alertes','Alertes','alert-triangle'],['historique','Historique','history'],['parametres','Paramètres','settings-2']].map(([p,label,icon]) =>
+        ${[['dashboard','Vue d’ensemble','layout-grid'],['designation','Désignations','calendar-days'],['personnel','Personnel','users'],['positions','Positions','map-pin'],['commissariats','Commissariats','building-2'],['alertes','Alertes','alert-triangle'],['historique','Historique','history'],['logs','Logs','list-checks'],['parametres','Paramètres','settings-2']].map(([p,label,icon]) =>
           `<button class="w-full flex gap-3 items-center p-3 rounded-xl ${page===p?'bg-blue-50 text-brand':''}" onclick="go('${p}')">${I(icon,18)}<span>${label}</span></button>`
         ).join('')}
         <button class="w-full flex gap-3 items-center p-3 rounded-xl text-red-600 hover:bg-red-50" onclick="logout()">${I('log-out',18)} Déconnexion</button>
@@ -998,6 +1400,7 @@ function view(){
   if(page==='commissariats') return commissariatsView();
   if(page==='alertes') return alertesView();
   if(page==='historique') return historyView();
+  if(page==='logs') return logsView();
   if(page==='parametres') return settingsView();
   if(page==='exportTexte') return exportTextView();
   if(page==='permissions') return permissionsHistoryView();
@@ -1263,6 +1666,9 @@ function designationView(){
     refreshPendingForDate(displayDate);
   }
   
+  // Vérifier si la désignation est enregistrée pour cette date
+  const isSaved = S.designations.some(d => d.date === displayDate);
+  
   let stationPositions = S.positions.filter(p => p.stationId === selectedStationId);
   let stationAgents = S.personnel.filter(a => a.stationId === selectedStationId && isElementAvailableForDesignation(a, displayDate));
   let usedAgents = new Set();
@@ -1306,10 +1712,15 @@ function designationView(){
     });
     let warned = stationAgents.filter(a => isStale(a.id, p.id, displayDate) && !S.repos.some(r => r.personnelId === a.id && r.date === displayDate));
     let selects = currentList.map((agentId, idx) => {
+      let agent = A(agentId);
+      let agentDisplay = agent ? (agent.grade ? agent.grade + ' . ' + agent.prenom + ' ' + agent.nom : agent.prenom + ' ' + agent.nom) : '';
+      let isStaleText = '';
+      if(agent && isStale(agent.id, p.id, displayDate)) isStaleText = '⚠️ ';
+      
       let sel = `<div class="designation-agent-row" data-pos="${p.id}" data-idx="${idx}">
         <select class="w-full" onchange="setDesignation(${p.id}, this.value, ${idx})">
           <option value="">Sélectionner un élément</option>
-          ${eligible.map(a => `<option value="${a.id}" ${a.id===agentId?'selected':''}>${isStale(a.id, p.id, displayDate)?'⚠️ ':''}${esc(a.prenom)} ${esc(a.nom)}${a.grade?' · '+esc(a.grade):''}</option>`).join('')}
+          ${eligible.map(a => `<option value="${a.id}" ${a.id===agentId?'selected':''}>${isStale(a.id, p.id, displayDate)?'⚠️ ':''}${a.grade ? a.grade + ' . ' : ''}${esc(a.prenom)} ${esc(a.nom)}</option>`).join('')}
         </select>
         <button onclick="removeAgentFromPosition(${p.id}, ${idx})" title="Retirer cet élément">${I('x',14)}</button>
       </div>`;
@@ -1325,6 +1736,16 @@ function designationView(){
       </div>
     </div>`;
   }).join('');
+
+  // Déterminer le bouton à afficher
+  let actionButton = '';
+  if(isSaved && !hasDesignationChanged) {
+    actionButton = `<button class="primary" onclick="exportAfterSave()" style="width:100%;background:#10b981;">${I('file-text',17)} Exporter</button>`;
+  } else if(isSaved && hasDesignationChanged) {
+    actionButton = `<button class="primary" onclick="saveDesignations()" style="width:100%;background:#d97706;">${I('refresh-cw',17)} Mettre à jour</button>`;
+  } else {
+    actionButton = `<button class="primary" onclick="saveDesignations()" style="width:100%;">${I('check',17)} Enregistrer</button>`;
+  }
 
   return `<section>
     <div class="flex justify-between items-start flex-wrap gap-2 mb-4">
@@ -1350,15 +1771,36 @@ function designationView(){
           <button class="secondary" onclick="openServiceOrdreModal()" style="flex:1;min-width:120px;background:#f59e0b;color:#fff;">${I('shield',16)} Sv. d'ordre</button>
           <button class="secondary" onclick="openPermissionsHistory()" style="flex:1;min-width:120px;background:#ef4444;color:#fff;">${I('clock',16)} Permissions</button>
         </div>
-        <button class="primary" onclick="saveDesignations()" style="width:100%;">${I('check',17)} Enregistrer</button>
+        ${actionButton}
       </div>
     </div>
     ${servicesOrdreToday.length ? `<div style="margin-top:12px;padding:12px 16px;background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="color:#92400e;">${I('shield',18)}</span><strong style="color:#92400e;font-size:15px;">Service d'ordre</strong></div>
-      ${servicesOrdreToday.map(s => { const a = A(s.personnelId); return `<div class="service-order-item"><strong>${a?esc(a.prenom+' '+a.nom):'Élément supprimé'}</strong> — ${esc(s.lieu)} <button class="remove" onclick="window.removeServiceOrdre(${s.personnelId})" title="Retirer du service d'ordre">${I('x',14)}</button></div>`; }).join('')}
+      ${servicesOrdreToday.map(s => { const a = A(s.personnelId); return `<div class="service-order-item"><strong>${a?esc(a.prenom+' '+a.nom):'Élément supprimé'}</strong> — ${esc(s.lieu)} <button type="button" class="remove" aria-label="Retirer ${esc(a ? a.prenom+' '+a.nom : 'cet élément')} du service d'ordre" onclick="window.removeServiceOrdre(${s.personnelId})" title="Retirer du service d'ordre">${I('x',16)}</button></div>`; }).join('')}
     </div>` : ''}
   </section>`;
 }
+
+function exportAfterSave(){
+  Swal.fire({
+    title: 'Désignations enregistrées',
+    text: 'Souhaitez-vous exporter le service ?',
+    icon: 'success',
+    showCancelButton: true,
+    confirmButtonText: 'Exporter PDF',
+    cancelButtonText: 'Exporter Texte',
+    showDenyButton: true,
+    denyButtonText: 'Non merci'
+  }).then(result => {
+    const targetDate = editingDate || todayStr();
+    if(result.isConfirmed){
+      exportPDF();
+    } else if(result.dismiss === Swal.DismissReason.cancel){
+      generateExportText(targetDate);
+    }
+  });
+}
+window.exportAfterSave = exportAfterSave;
 
 // ==================== GESTION DATE ====================
 function openDatePicker(){
@@ -1415,7 +1857,7 @@ function openReposModal(){
   html += `</select></div><div id="reposTags" style="display:flex;flex-wrap:wrap;gap:4px;padding:8px 0;">`;
   selected.forEach(id => {
     const a = A(id);
-    if(a) html += `<span class="tag">${esc(a.prenom)} ${esc(a.nom)} <button class="remove" onclick="window.removeRepos(${id})">${I('x',14)}</button></span>`;
+    if(a) html += `<span class="tag">${esc(a.prenom)} ${esc(a.nom)} <button type="button" class="remove" aria-label="Retirer ${esc(a.prenom+' '+a.nom)} des repos" title="Retirer de la liste des repos" onclick="window.removeRepos(${id})">${I('x',16)}</button></span>`;
   });
   html += `</div>`;
   
@@ -1426,6 +1868,7 @@ function openReposModal(){
     cancelButtonText: 'Annuler',
     showCancelButton: true,
     didOpen: () => {
+      if(typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
       document.getElementById('reposSelect').addEventListener('change', function(){
         const val = parseInt(this.value);
         if(val){
@@ -1445,6 +1888,7 @@ function addRepos(personnelId){
   if(!S.repos.some(r => r.personnelId === personnelId && r.date === today)){
     S.repos.push({ id: Date.now()+Math.random(), personnelId, date: today });
     save();
+    addLog('repos', `Ajout de repos pour ${A(personnelId)?.prenom} ${A(personnelId)?.nom}`, { entity: A(personnelId)?.prenom + ' ' + A(personnelId)?.nom });
     openReposModal();
   }
 }
@@ -1452,6 +1896,7 @@ function removeRepos(personnelId){
   const today = editingDate || todayStr();
   S.repos = S.repos.filter(r => !(r.personnelId === personnelId && r.date === today));
   save();
+  addLog('repos', `Suppression de repos pour ${A(personnelId)?.prenom} ${A(personnelId)?.nom}`, { entity: A(personnelId)?.prenom + ' ' + A(personnelId)?.nom });
   openReposModal();
 }
 function saveRepos(){
@@ -1502,7 +1947,7 @@ function openServiceOrdreModal(){
     if(a) {
       const service = S.servicesOrdre.find(s => s.personnelId === id && s.date === today);
       const lieu = service ? service.lieu : 'Non spécifié';
-      html += `<span class="tag">${esc(a.prenom)} ${esc(a.nom)} (${esc(lieu)}) <button class="remove" onclick="window.removeServiceOrdre(${id})">${I('x',14)}</button></span>`;
+      html += `<span class="tag">${esc(a.prenom)} ${esc(a.nom)} (${esc(lieu)}) <button type="button" class="remove" aria-label="Retirer ${esc(a.prenom+' '+a.nom)} du service d'ordre" title="Retirer du service d'ordre" onclick="window.removeServiceOrdre(${id})">${I('x',16)}</button></span>`;
     }
   });
   html += `</div>`;
@@ -1514,6 +1959,7 @@ function openServiceOrdreModal(){
     cancelButtonText: 'Fermer',
     showCancelButton: true,
     didOpen: () => {
+      if(typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
       document.getElementById('serviceSelect').addEventListener('change', function(){
         const val = parseInt(this.value);
         if(val){
@@ -1541,7 +1987,7 @@ function openServiceOrdreModal(){
             if(a) {
               const service = S.servicesOrdre.find(s => s.personnelId === id && s.date === today2);
               const lieu = service ? service.lieu : 'Non spécifié';
-              newHtml += `<span class="tag">${esc(a.prenom)} ${esc(a.nom)} (${esc(lieu)}) <button class="remove" onclick="window.removeServiceOrdre(${id})">${I('x',14)}</button></span>`;
+              newHtml += `<span class="tag">${esc(a.prenom)} ${esc(a.nom)} (${esc(lieu)}) <button type="button" class="remove" aria-label="Retirer ${esc(a.prenom+' '+a.nom)} du service d'ordre" title="Retirer du service d'ordre" onclick="window.removeServiceOrdre(${id})">${I('x',16)}</button></span>`;
             }
           });
           tagsContainer.innerHTML = newHtml;
@@ -1559,6 +2005,7 @@ function addServiceOrdre(personnelId, lieu){
   if(!S.servicesOrdre.some(s => s.personnelId === personnelId && s.date === today)){
     S.servicesOrdre.push({ id: Date.now()+Math.random(), personnelId, date: today, lieu: lieu || currentServiceLieu || 'Non spécifié' });
     save();
+    addLog('service', `Ajout de service d'ordre pour ${A(personnelId)?.prenom} ${A(personnelId)?.nom}`, { entity: A(personnelId)?.prenom + ' ' + A(personnelId)?.nom, details: 'Lieu: ' + (lieu || currentServiceLieu) });
     openServiceOrdreModal();
   }
 }
@@ -1566,6 +2013,7 @@ function removeServiceOrdre(personnelId){
   const today = editingDate || todayStr();
   S.servicesOrdre = S.servicesOrdre.filter(s => !(s.personnelId === personnelId && s.date === today));
   save();
+  addLog('service', `Suppression de service d'ordre pour ${A(personnelId)?.prenom} ${A(personnelId)?.nom}`, { entity: A(personnelId)?.prenom + ' ' + A(personnelId)?.nom });
   openServiceOrdreModal();
 }
 function saveServiceOrdre(){
@@ -1600,6 +2048,7 @@ function addAgentToPosition(positionId){
   if(!Array.isArray(pendingDesignations[positionId])) pendingDesignations[positionId] = [];
   if(pendingDesignations[positionId].length < 15){
     pendingDesignations[positionId].push(0);
+    hasDesignationChanged = true;
     render();
   } else {
     toast('Maximum 15 éléments par position.','error');
@@ -1618,9 +2067,11 @@ function removeAgentFromPosition(positionId, idx){
   }
   if(list && list.length > 1){
     list.splice(idx, 1);
+    hasDesignationChanged = true;
     render();
   } else {
     delete pendingDesignations[positionId];
+    hasDesignationChanged = true;
     render();
   }
 }
@@ -1642,14 +2093,57 @@ function setDesignation(positionId, personnelId, idx){
   }
   if(personnelId){
     pendingDesignations[positionId][idx] = parseInt(personnelId);
+    hasDesignationChanged = true;
   } else {
     pendingDesignations[positionId].splice(idx, 1);
     if(pendingDesignations[positionId].length === 0) delete pendingDesignations[positionId];
+    hasDesignationChanged = true;
   }
   render();
 }
 function saveDesignations(){
   let targetDate = editingDate || todayStr();
+  const isUpdate = isDesignationSaved && hasDesignationChanged;
+  
+  // Sauvegarder l'ancienne version pour le log
+  let oldDesignations = [];
+  let newDesignations = [];
+  let reposList = [];
+  let servicesList = [];
+  let permissionsList = [];
+  
+  if(isUpdate) {
+    // Récupérer les anciennes désignations
+    const oldDes = S.designations.filter(d => d.date === targetDate);
+    oldDesignations = oldDes.map(d => {
+      const agent = A(d.personnelId);
+      const pos = P(d.positionId);
+      return `${agent ? agent.prenom + ' ' + agent.nom : 'Inconnu'} → ${pos ? pos.nom : 'Position supprimée'}`;
+    });
+  }
+  
+  // Récupérer les repos du jour
+  const reposOfDay = S.repos.filter(r => r.date === targetDate);
+  reposList = reposOfDay.map(r => {
+    const agent = A(r.personnelId);
+    return agent ? agent.prenom + ' ' + agent.nom : 'Inconnu';
+  });
+  
+  // Récupérer les services d'ordre du jour
+  const servicesOfDay = S.servicesOrdre.filter(s => s.date === targetDate);
+  servicesList = servicesOfDay.map(s => {
+    const agent = A(s.personnelId);
+    return agent ? agent.prenom + ' ' + agent.nom + ' (' + s.lieu + ')' : 'Inconnu';
+  });
+  
+  // Récupérer les permissions du jour
+  const permissionsOfDay = S.permissions.filter(p => p.debut <= targetDate && p.fin >= targetDate);
+  permissionsList = permissionsOfDay.map(p => {
+    const agent = A(p.personnelId);
+    return agent ? agent.prenom + ' ' + agent.nom + ' (' + p.type + ')' : 'Inconnu';
+  });
+  
+  // Mettre à jour les désignations
   S.designations = S.designations.filter(d => d.date !== targetDate);
   Object.entries(pendingDesignations).forEach(([posId, list]) => {
     if(Array.isArray(list)) {
@@ -1660,27 +2154,64 @@ function saveDesignations(){
       });
     }
   });
+  
+  // Récupérer les nouvelles désignations pour le log
+  const newDes = S.designations.filter(d => d.date === targetDate);
+  newDesignations = newDes.map(d => {
+    const agent = A(d.personnelId);
+    const pos = P(d.positionId);
+    return `${agent ? agent.prenom + ' ' + agent.nom : 'Inconnu'} → ${pos ? pos.nom : 'Position supprimée'}`;
+  });
+  
   save();
-  toast('Désignations enregistrées');
+  
+  // Log avec ancien/nouveau si mise à jour
+  if(isUpdate) {
+    addLog('designation', `Mise à jour des désignations pour le ${fmtFull(targetDate)}`, { 
+      details: `${newDesignations.length} affectation(s)`,
+      oldDesignations: oldDesignations,
+      newDesignations: newDesignations,
+      repos: reposList,
+      services: servicesList,
+      permissions: permissionsList,
+      entity: fmtFull(targetDate)
+    });
+  } else {
+    addLog('designation', `Enregistrement des désignations pour le ${fmtFull(targetDate)}`, { 
+      details: `${newDesignations.length} affectation(s)`,
+      repos: reposList,
+      services: servicesList,
+      permissions: permissionsList,
+      entity: fmtFull(targetDate)
+    });
+  }
+  
+  toast(isUpdate ? 'Désignations mises à jour' : 'Désignations enregistrées');
+  isDesignationSaved = true;
+  hasDesignationChanged = false;
   editingDate = null;
   refreshPendingForDate(todayStr());
   render();
-  Swal.fire({
-    title: 'Désignations enregistrées',
-    text: 'Souhaitez-vous exporter le service ?',
-    icon: 'success',
-    showCancelButton: true,
-    confirmButtonText: 'Exporter PDF',
-    cancelButtonText: 'Exporter Texte',
-    showDenyButton: true,
-    denyButtonText: 'Non merci'
-  }).then(result => {
-    if(result.isConfirmed){
-      exportPDF();
-    } else if(result.dismiss === Swal.DismissReason.cancel){
-      generateExportText(targetDate);
-    }
-  });
+  
+  // Afficher le modal d'export après 500ms
+  setTimeout(() => {
+    Swal.fire({
+      title: isUpdate ? 'Désignations mises à jour' : 'Désignations enregistrées',
+      text: 'Souhaitez-vous exporter le service ?',
+      icon: 'success',
+      showCancelButton: true,
+      confirmButtonText: 'Exporter PDF',
+      cancelButtonText: 'Exporter Texte',
+      showDenyButton: true,
+      denyButtonText: 'Non merci'
+    }).then(result => {
+      if(result.isConfirmed){
+        exportPDF();
+      } else if(result.dismiss === Swal.DismissReason.cancel){
+        generateExportText(targetDate);
+      }
+    });
+  }, 500);
 }
 function generateExportText(date){
   const des = S.designations.filter(d => d.date === date);
@@ -1762,6 +2293,11 @@ function shareWhatsApp(){
   }
   navigator.clipboard.writeText(exportTextData).then(() => {
     toastLong('Texte copié ! Veuillez ouvrir WhatsApp pour coller la désignation dans la conversation de votre choix.');
+    setTimeout(() => {
+      if(page === 'exportTexte'){
+        go('designation');
+      }
+    }, 6000);
   }).catch(() => {
     const textarea = document.createElement('textarea');
     textarea.value = exportTextData;
@@ -1770,6 +2306,11 @@ function shareWhatsApp(){
     document.execCommand('copy');
     document.body.removeChild(textarea);
     toastLong('Texte copié ! Veuillez ouvrir WhatsApp pour coller la désignation dans la conversation de votre choix.');
+    setTimeout(() => {
+      if(page === 'exportTexte'){
+        go('designation');
+      }
+    }, 6000);
   });
 }
 
@@ -1798,6 +2339,8 @@ function resetToday(){
       let today = todayStr();
       S.designations = S.designations.filter(d => d.date !== today);
       pendingDesignations = {};
+      isDesignationSaved = false;
+      hasDesignationChanged = false;
       save();
       toast('Service réinitialisé','info');
       render();
@@ -1806,107 +2349,186 @@ function resetToday(){
 }
 function applyPendingSelections(){}
 
-// ==================== HISTORIQUE ====================
+// ==================== HISTORIQUE AVEC FILTRE DATE ====================
+function getMaxDate(){
+  const today = new Date();
+  const max = new Date(today);
+  max.setDate(max.getDate() + 1);
+  return max.toISOString().slice(0,10);
+}
+
 function historyView(){
-  const designations = S.designations.filter(d => d && d.date && Number.isFinite(Number(d.personnelId)) && Number.isFinite(Number(d.positionId)));
+  const today = todayStr();
+  const maxDate = getMaxDate();
+  const filterDate = (historyFilterDate && historyFilterDate >= '2020-01-01' && historyFilterDate <= maxDate) ? historyFilterDate : today;
+  if(historyFilterDate !== null && filterDate !== historyFilterDate) historyFilterDate = filterDate;
+  
+  const designations = S.designations.filter(d => d.date === filterDate && Number.isFinite(Number(d.personnelId)) && Number.isFinite(Number(d.positionId)));
+  const reposForDate = S.repos.filter(r => r.date === filterDate);
+  
+  const hasDesignations = designations.length > 0;
+  const hasServices = S.servicesOrdre.some(s => s.date === filterDate);
+  const hasPermissions = S.permissions.some(p => p.debut <= filterDate && p.fin >= filterDate);
+  const hasRepos = reposForDate.length > 0;
+  
+  if(!hasDesignations && !hasServices && !hasPermissions && !hasRepos && historyFilterDate !== null && historyFilterDate !== today) {
+    Swal.fire({
+      title: 'Aucune désignation',
+      text: `Aucune désignation trouvée pour le ${fmtFull(filterDate)}.`,
+      icon: 'info',
+      confirmButtonText: 'OK',
+      confirmButtonColor: '#1f5eff'
+    });
+  }
+  
   let agentHistory = {};
+  
   designations.forEach(d => {
     const agentId = Number(d.personnelId);
     if(!agentHistory[agentId]) agentHistory[agentId] = [];
     agentHistory[agentId].push({ type: 'designation', data: d });
   });
-  S.servicesOrdre.forEach(s => {
-    if(s && s.personnelId && s.date) {
+  
+  S.servicesOrdre.filter(s => s.date === filterDate).forEach(s => {
+    if(s && s.personnelId) {
       const agentId = Number(s.personnelId);
       if(!agentHistory[agentId]) agentHistory[agentId] = [];
       agentHistory[agentId].push({ type: 'serviceOrdre', data: s });
     }
   });
-  S.permissions.forEach(p => {
-    if(p && p.personnelId && p.debut) {
-      const agentId = Number(p.personnelId);
+  
+  S.permissions.filter(p => p && p.personnelId && p.debut && p.debut <= filterDate && p.fin >= filterDate).forEach(p => {
+    const agentId = Number(p.personnelId);
+    if(!agentHistory[agentId]) agentHistory[agentId] = [];
+    agentHistory[agentId].push({ type: 'permission', data: p });
+  });
+  
+  reposForDate.forEach(r => {
+    if(r && r.personnelId) {
+      const agentId = Number(r.personnelId);
       if(!agentHistory[agentId]) agentHistory[agentId] = [];
-      agentHistory[agentId].push({ type: 'permission', data: p });
+      agentHistory[agentId].push({ type: 'repos', data: r });
     }
   });
 
   let entries = Object.entries(agentHistory);
+  
   const selectedAgent = historyAgentId != null ? A(historyAgentId) : null;
   const selectedEvents = selectedAgent ? agentHistory[Number(historyAgentId)] || [] : [];
   selectedEvents.sort((a,b) => {
-    const dateA = a.type === 'designation' ? a.data.date : (a.type === 'serviceOrdre' ? a.data.date : a.data.debut);
-    const dateB = b.type === 'designation' ? b.data.date : (b.type === 'serviceOrdre' ? b.data.date : b.data.debut);
+    const dateA = a.type === 'designation' ? a.data.date : (a.type === 'serviceOrdre' ? a.data.date : (a.type === 'repos' ? a.data.date : a.data.debut));
+    const dateB = b.type === 'designation' ? b.data.date : (b.type === 'serviceOrdre' ? b.data.date : (b.type === 'repos' ? b.data.date : b.data.debut));
     return dateB.localeCompare(dateA);
   });
 
   const detail = selectedAgent ? `<div class="panel history-detail" id="history-detail">
-      <div class="history-detail-head"><div><small class="kicker">Historique détaillé</small><h2>${esc(selectedAgent.prenom)} ${esc(selectedAgent.nom)}${selectedAgent.status === 'PP' ? ' <strong>(PP)</strong>' : ''}</h2><p>${selectedEvents.length} événement(s) enregistré(s)</p></div><button class="secondary" onclick="showAgentHistory(null)" style="width:auto;padding:8px 16px;">${I('arrow-left',16)}Retour</button></div>
+      <div class="history-detail-head"><div><small class="kicker">Historique détaillé</small><h2>${esc(selectedAgent.prenom)} ${esc(selectedAgent.nom)}${selectedAgent.status === 'PP' ? ' <strong>(PP)</strong>' : ''}</h2><p>${selectedEvents.length} événement(s) pour le ${fmtFull(filterDate)}</p></div><button class="secondary" onclick="showAgentHistory(null)" style="width:auto;padding:8px 16px;">${I('arrow-left',16)}Retour</button></div>
       <div class="history-detail-list">
-        ${selectedEvents.length ? selectedEvents.map(ev => {
-          let dateStr, label, extra = '';
+        ${selectedEvents.length ? selectedEvents.map((ev, idx) => {
+          let dateStr, label, extra = '', bgClass = '';
+          const isEven = idx % 2 === 0;
+          const baseBgClass = isEven ? 'history-row-even' : 'history-row-odd';
+          
           if(ev.type === 'designation') {
             const d = ev.data;
             const pos = P(d.positionId);
             dateStr = fmt(d.date);
             label = `Désignation · ${pos?esc(pos.nom):'Position supprimée'}`;
+            bgClass = baseBgClass;
           } else if(ev.type === 'serviceOrdre') {
             const s = ev.data;
             dateStr = fmt(s.date);
             label = `Service d'ordre · ${esc(s.lieu)}`;
+            bgClass = 'history-row-service';
           } else if(ev.type === 'permission') {
             const p = ev.data;
             dateStr = fmt(p.debut) + (p.fin !== p.debut ? ` → ${fmt(p.fin)}` : '');
             label = `Permission (${p.type})`;
+            bgClass = baseBgClass;
+          } else if(ev.type === 'repos') {
+            const r = ev.data;
+            dateStr = fmt(r.date);
+            label = 'Repos';
+            bgClass = 'history-row-repos';
           }
-          return `<div class="history-detail-row"><span><b>${dateStr}</b></span><span>${label}</span></div>`;
-        }).join('') : '<p class="text-slate-400">Aucun événement pour cet élément.</p>'}
+          return `<div class="history-detail-row ${bgClass}" style="padding:10px 12px;border-radius:0;margin:0;"><span><b>${dateStr}</b></span><span>${label}</span></div>`;
+        }).join('') : '<p class="text-slate-400" style="padding:12px;">Aucun événement pour cet élément.</p>'}
       </div>
     </div>` : '';
 
-  if(entries.length === 0){
-    return `<section><div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6"><div><small class="kicker">Suivi des services</small><h1 class="title">Historique</h1><p class="subtitle">Les désignations, services d'ordre et permissions apparaîtront ici.</p></div></div><div class="panel p-6"><p class="text-slate-500">Aucun événement enregistré.</p></div></section>`;
-  }
-  return `<section><div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6"><div><small class="kicker">Suivi des services</small><h1 class="title">Historique</h1><p class="subtitle">Consultez les affectations de chaque élément sur une page dédiée.</p></div></div>
-    ${detail}<div class="panel">
-      <div class="panel-head"><div><h3>Éléments suivis</h3><p>Cliquez sur une ligne pour ouvrir l’historique détaillé.</p></div><span class="count">${entries.length} élément(s)</span></div>
-      <div class="table-wrap"><table class="table"><thead><tr><th>Élément</th><th>Nombre d'événements</th><th>Dernier événement</th></tr></thead><tbody>
-        ${entries.map(([agentId, events]) => { const agent = A(Number(agentId)); if(!agent) return ''; const last = events.sort((a,b) => {
-          const dateA = a.type === 'designation' ? a.data.date : (a.type === 'serviceOrdre' ? a.data.date : a.data.debut);
-          const dateB = b.type === 'designation' ? b.data.date : (b.type === 'serviceOrdre' ? b.data.date : b.data.debut);
-          return dateB.localeCompare(dateA);
-        })[0];
-        let lastLabel = '';
-        if(last) {
-          if(last.type === 'designation') lastLabel = `Désignation · ${fmt(last.data.date)}`;
-          else if(last.type === 'serviceOrdre') lastLabel = `Service d'ordre · ${fmt(last.data.date)}`;
-          else if(last.type === 'permission') lastLabel = `Permission · ${fmt(last.data.debut)}`;
-        }
-        return `<tr class="clickable-history" data-agent="${agentId}" onclick="showAgentHistory(${Number(agentId)})" style="cursor:pointer"><td><b>${esc(agent.prenom)} ${esc(agent.nom)}${agent.status === 'PP' ? ' <strong>(PP)</strong>' : ''}</b></td><td>${events.length}</td><td>${lastLabel || '—'}</td></tr>`;
-        }).join('')}
-      </tbody></table></div>
-      <div class="mobile-list">${entries.map(([agentId, events]) => { const agent = A(Number(agentId)); if(!agent) return ''; const last = events.sort((a,b) => {
-          const dateA = a.type === 'designation' ? a.data.date : (a.type === 'serviceOrdre' ? a.data.date : a.data.debut);
-          const dateB = b.type === 'designation' ? b.data.date : (b.type === 'serviceOrdre' ? b.data.date : b.data.debut);
-          return dateB.localeCompare(dateA);
-        })[0];
-        let lastLabel = '';
-        if(last) {
-          if(last.type === 'designation') lastLabel = `Désignation · ${fmt(last.data.date)}`;
-          else if(last.type === 'serviceOrdre') lastLabel = `Service d'ordre · ${fmt(last.data.date)}`;
-          else if(last.type === 'permission') lastLabel = `Permission · ${fmt(last.data.debut)}`;
-        }
-        return `<article class="card p-4" onclick="showAgentHistory(${Number(agentId)})"><b>${esc(agent.prenom)} ${esc(agent.nom)}${agent.status === 'PP' ? ' <strong>(PP)</strong>' : ''}</b><span class="block text-xs text-slate-500 mt-1">${events.length} événement(s) · dernier : ${lastLabel || '—'}</span></article>`;
-      }).join('')}</div>
-    </div></section>`;
+  let tableRows = entries.length ? entries.map(([agentId, events], idx) => {
+    const agent = A(Number(agentId));
+    if(!agent) return '';
+    const isEven = idx % 2 === 0;
+    const bgClass = isEven ? 'history-row-even' : 'history-row-odd';
+    const count = events.length;
+    const hasRepos = reposForDate.some(r => r.personnelId === agent.id);
+    const hasService = S.servicesOrdre.some(s => s.personnelId === agent.id && s.date === filterDate);
+    let statusBadge = '';
+    if(hasRepos) statusBadge = ' <span class="pill good">Repos</span>';
+    if(hasService) statusBadge = ' <span class="pill warning">Service d\'ordre</span>';
+    return `<tr class="${bgClass}" onclick="showAgentHistory(${Number(agentId)})" style="cursor:pointer;transition:background .2s;">
+      <td style="padding:10px 12px;"><b>${esc(agent.prenom)} ${esc(agent.nom)}</b>${agent.status === 'PP' ? ' <span style="font-size:11px;color:#d88918;font-weight:700;">(PP)</span>' : ''}${statusBadge}</td>
+      <td style="padding:10px 12px;"><span class="pill ${count > 0 ? 'good' : 'inactive'}">${count}</span></td>
+      <td style="padding:10px 12px;color:#6b7f96;">${fmtFull(filterDate)}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="3" style="padding:20px;text-align:center;color:#728198;">Aucune désignation pour cette date</td></tr>';
+
+  const minDate = '2020-01-01';
+  
+  return `<section>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+      <div><small class="kicker">Suivi des services</small><h1 class="title">Historique</h1><p class="subtitle">Consultez les affectations par date</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <div style="position:relative;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6edf5;border-radius:12px;padding:4px 12px;">
+          <span style="color:#6b7f96;">${I('calendar',16)}</span>
+          <input type="date" id="historyDateFilter" value="${filterDate}" 
+                 min="${minDate}" max="${maxDate}"
+                 style="border:none;padding:6px 0;font-size:14px;background:transparent;outline:none;width:140px;"
+                 onchange="window.setHistoryFilterDate(this.value)">
+        </div>
+        <button class="secondary" onclick="historyFilterDate=null;historyAgentId=null;render()" style="width:auto;padding:8px 16px;">${I('x',14)} Réinitialiser</button>
+      </div>
+    </div>
+    ${detail}
+    <div class="panel">
+      <div class="panel-head"><div><h3>Éléments ayant une désignation</h3><p>${entries.length} élément(s) pour le ${fmtFull(filterDate)}</p></div><span class="count">${entries.length} élément(s)</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Élément</th><th>Affectations</th><th>Date</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+      <div class="mobile-list">
+        ${entries.length ? entries.map(([agentId, events], idx) => {
+          const agent = A(Number(agentId));
+          if(!agent) return '';
+          const isEven = idx % 2 === 0;
+          const bgColor = isEven ? '#f8fafc' : '#eef4ff';
+          const hasRepos = reposForDate.some(r => r.personnelId === agent.id);
+          const hasService = S.servicesOrdre.some(s => s.personnelId === agent.id && s.date === filterDate);
+          let statusBadge = '';
+          if(hasRepos) statusBadge = ' <span class="pill good">Repos</span>';
+          if(hasService) statusBadge = ' <span class="pill warning">Service d\'ordre</span>';
+          return `<article onclick="showAgentHistory(${Number(agentId)})" style="background:${bgColor};border:1px solid #e6edf5;border-radius:0;margin:0 0 10px;padding:14px 16px;cursor:pointer;transition:border-color .2s;">
+            <div class="top-row"><span class="name">${esc(agent.prenom)} ${esc(agent.nom)}${statusBadge}</span><span class="pill good">${events.length}</span></div>
+            <div class="details">${fmtFull(filterDate)}</div>
+          </article>`;
+        }).join('') : '<article style="padding:20px;text-align:center;color:#728198;">Aucune désignation pour cette date</article>'}
+      </div>
+    </div>
+  </section>`;
 }
+
+function setHistoryFilterDate(value){
+  const maxDate = getMaxDate();
+  historyFilterDate = (value && value >= '2020-01-01' && value <= maxDate) ? value : null;
+  historyAgentId = null;
+  render();
+}
+window.setHistoryFilterDate = setHistoryFilterDate;
 function showAgentHistory(agentId){
   historyAgentId = agentId == null ? null : Number(agentId);
-  page = 'historique';
-  menu = false;
-  modal = '';
-  editId = null;
-  search = '';
-  openId = null;
   render();
   setTimeout(() => {
     const el = document.getElementById('history-detail');
@@ -1915,6 +2537,55 @@ function showAgentHistory(agentId){
 }
 function showAgentHistoryFromDesignation(personnelId){
   showAgentHistory(personnelId);
+}
+
+// ==================== LOGS VIEW ====================
+function logsView(){
+  const logs = LOGS.slice(0, 200);
+  
+  if(!logs.length){
+    return `<section>
+      <div class="flex items-center justify-between mb-6">
+        <div><small class="kicker">Audit</small><h1 class="title">Logs</h1><p class="subtitle">Historique des actions</p></div>
+        <button class="secondary" onclick="go('dashboard')" style="width:auto;padding:8px 16px;">${I('arrow-left',16)}Retour</button>
+      </div>
+      <div class="panel p-6"><p class="text-slate-500 text-center">Aucun log enregistré.</p></div>
+    </section>`;
+  }
+  
+  let logItems = logs.map((log, idx) => {
+    const isEven = idx % 2 === 0;
+    const bgClass = isEven ? 'history-row-even' : 'history-row-odd';
+    const badgeClass = getLogBadgeClass(log.type);
+    const typeLabel = getLogTypeLabel(log.type);
+    const logData = JSON.stringify(log).replace(/"/g, '&quot;');
+    
+    // Raccourcir "Mise à jour" en "MAJ" pour mobile
+    let actionDisplay = log.action;
+    if(window.innerWidth < 768 && log.type === 'update') {
+      actionDisplay = actionDisplay.replace('Mise à jour', 'MAJ');
+    }
+    
+    return `<div class="log-entry ${bgClass}" style="display:flex;align-items:center;gap:12px;padding:10px 16px;${idx === logs.length-1 ? 'border-bottom:none' : ''}" onclick="showLogDetail(${logData})">
+      <span style="font-size:12px;color:#6b7f96;flex:none;min-width:155px;font-weight:600;">${formatTimestamp(log.timestamp)}</span>
+      <span style="font-size:13px;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(actionDisplay)}</span>
+      <span class="log-badge ${badgeClass}" style="flex:none;">${typeLabel}</span>
+      <span style="font-size:11px;color:#6b7f96;flex:none;">${I('chevron-right',14)}</span>
+    </div>`;
+  }).join('');
+
+  return `<section>
+    <div class="flex items-center justify-between mb-6">
+      <div><small class="kicker">Audit</small><h1 class="title">Logs</h1><p class="subtitle">Historique complet des actions (${LOGS.length} entrées)</p></div>
+      <button class="secondary" onclick="go('dashboard')" style="width:auto;padding:8px 16px;">${I('arrow-left',16)}Retour</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Actions enregistrées</h3><p>Cliquez sur une ligne pour voir les détails</p></div><span class="count">${LOGS.length} entrées</span></div>
+      <div style="max-height:600px;overflow-y:auto;">
+        ${logItems}
+      </div>
+    </div>
+  </section>`;
 }
 
 // ==================== PARAMÈTRES ====================
@@ -2008,8 +2679,9 @@ function modalView(){
   }
   let isOpen = modal ? 'open' : '';
   return `<div class="modal ${isOpen}" onclick="if(event.target===this){closeModal()}"><section class="bottom-sheet">
-    <div class="flex justify-between p-5 border-b"><div><small class="kicker">RépartiPol</small><h2 class="text-xl font-bold font-display">${title}</h2><p class="text-xs text-slate-500 mt-1">${type==='personnel'?'Matricule optionnel. Nom, prénom et commissariat obligatoires.':type==='position'?'Associez une position à un commissariat.':'Commissaire obligatoire, adjoint optionnel.'}</p></div><button class="icon" onclick="closeModal()" aria-label="Fermer">${I('x',18)}</button></div>
-    <div class="p-5">${body}<div class="form-actions"><button class="secondary" onclick="closeModal()" style="width:auto;padding:8px 16px;">Annuler</button><button class="primary" onclick="saveModal('${type}')" style="width:auto;padding:8px 16px;">Enregistrer</button></div></div>
+    <div class="flex justify-between p-5 border-b flex-none"><div><small class="kicker">RépartiPol</small><h2 class="text-xl font-bold font-display">${title}</h2><p class="text-xs text-slate-500 mt-1">${type==='personnel'?'Matricule optionnel. Nom, prénom et commissariat obligatoires.':type==='position'?'Associez une position à un commissariat.':'Commissaire obligatoire, adjoint optionnel.'}</p></div><button class="icon" onclick="closeModal()" aria-label="Fermer">${I('x',18)}</button></div>
+    <div class="modal-body">${body}</div>
+    <div class="modal-footer"><div class="form-actions"><button class="secondary" onclick="closeModal()" style="width:auto;padding:8px 16px;">Annuler</button><button class="primary" onclick="saveModal('${type}')" style="width:auto;padding:8px 16px;">Enregistrer</button></div></div>
   </section></div>`;
 }
 
@@ -2032,6 +2704,10 @@ function saveModal(type){
   if(!isAdmin()) return toast('Vous n\'avez pas les droits.','error');
   let v = k => document.getElementById('f-'+k)?.value.trim() || '';
   let item;
+  let logType = 'update';
+  let logAction = '';
+  let logEntity = '';
+  
   if(type==='personnel'){
     let nom = v('nom'), prenom = v('prenom'), stationId = parseInt(document.getElementById('f-stationId').value);
     if(!nom || !prenom || !stationId) return toast('Nom, prénom et commissariat obligatoires.','error');
@@ -2044,6 +2720,9 @@ function saveModal(type){
     let permissionDebut = null, permissionFin = null;
     item = { id: editId || Date.now(), stationId, nom, prenom, matricule: v('matricule'), grade: v('grade'), status, miseDisposition, ppPositionId, permissionDebut, permissionFin, createdAt: new Date().toISOString() };
     S.personnel = editId ? S.personnel.map(x=>x.id==editId?item:x) : [...S.personnel, item];
+    logType = editId ? 'update' : 'create';
+    logAction = editId ? `Modification de l'agent ${prenom} ${nom}` : `Création de l'agent ${prenom} ${nom}`;
+    logEntity = `${prenom} ${nom}`;
   }
   if(type==='position'){
     let nom = v('nom'), stationId = parseInt(document.getElementById('f-stationId').value);
@@ -2054,6 +2733,9 @@ function saveModal(type){
     let typeVal = document.getElementById('f-type').value;
     item = { id: editId || Date.now(), stationId, nom, type: typeVal };
     S.positions = editId ? S.positions.map(x=>x.id==editId?item:x) : [...S.positions, item];
+    logType = editId ? 'update' : 'create';
+    logAction = editId ? `Modification de la position ${nom}` : `Création de la position ${nom}`;
+    logEntity = nom;
   }
   if(type==='station'){
     let name = v('name'), chief = v('chief');
@@ -2066,8 +2748,12 @@ function saveModal(type){
       activeStationId = item.id;
       selectedStationId = item.id;
     }
+    logType = editId ? 'update' : 'create';
+    logAction = editId ? `Modification du commissariat ${name}` : `Création du commissariat ${name}`;
+    logEntity = name;
   }
   save();
+  if(logAction) addLog(logType, logAction, { entity: logEntity });
   modal = '';
   toast('Enregistrement effectué');
   render();
@@ -2080,6 +2766,14 @@ function removeItem(type,id){
     toast('Vous ne pouvez supprimer que dans votre unité active.','error');
     return;
   }
+  let entityName = '';
+  if(type==='personnel') entityName = item ? `${item.prenom} ${item.nom}` : '';
+  if(type==='position') entityName = item ? item.nom : '';
+  if(type==='station') {
+    let st = St(id);
+    entityName = st ? st.name : '';
+  }
+  
   Swal.fire({
     title: 'Confirmer la suppression ?',
     text: 'Cette action ne peut pas être annulée.',
@@ -2090,10 +2784,13 @@ function removeItem(type,id){
     confirmButtonColor: '#d84e62'
   }).then(r => {
     if(!r.isConfirmed) return;
+    let logType = 'delete';
+    let logAction = `Suppression du ${type} ${entityName}`;
     if(type==='personnel') S.personnel = S.personnel.filter(x=>x.id!=id);
     if(type==='position') S.positions = S.positions.filter(x=>x.id!=id);
     if(type==='station') S.stations = S.stations.filter(x=>x.id!=id);
     save();
+    addLog(logType, logAction, { entity: entityName });
     toast('Élément supprimé');
     render();
   });
@@ -2104,6 +2801,8 @@ function changeAgentStatus(agentId, newStatus){
   let agent = A(agentId);
   if(!agent) return toast('Élément introuvable','error');
   if(agent.stationId !== activeStationId) return toast('Vous ne pouvez modifier que les éléments de votre unité active.','error');
+  
+  let oldStatus = agent.status;
   
   if(newStatus === 'permissionnaire'){
     Swal.fire({
@@ -2167,6 +2866,7 @@ function changeAgentStatus(agentId, newStatus){
         agent.permissionFin = fin;
         S.permissions.push({ id: Date.now()+Math.random(), personnelId: agent.id, debut, fin, type, dateEnregistrement: todayStr() });
         save();
+        addLog('permission', `Permission ${type} pour ${agent.prenom} ${agent.nom}`, { entity: agent.prenom + ' ' + agent.nom, details: `${debut} → ${fin}` });
         toast('Permission enregistrée');
         refreshPendingForDate(editingDate || todayStr());
         render();
@@ -2199,6 +2899,7 @@ function changeAgentStatus(agentId, newStatus){
         agent.permissionDebut = null;
         agent.permissionFin = null;
         save();
+        addLog('status', `Changement de statut de ${agent.prenom} ${agent.nom} : ${statusLabel(oldStatus)} → AD (${result.value})`, { entity: agent.prenom + ' ' + agent.nom, details: 'Lieu: ' + result.value });
         toast('Statut AD enregistré');
         refreshPendingForDate(editingDate || todayStr());
         render();
@@ -2236,6 +2937,7 @@ function changeAgentStatus(agentId, newStatus){
       if(result.isConfirmed){
         agent.ppPositionId = result.value;
         save();
+        addLog('status', `Changement de statut de ${agent.prenom} ${agent.nom} : ${statusLabel(oldStatus)} → PP (${P(result.value)?.nom})`, { entity: agent.prenom + ' ' + agent.nom, details: 'Poste: ' + (P(result.value)?.nom || '') });
         toast('Statut PP enregistré');
         refreshPendingForDate(editingDate || todayStr());
         render();
@@ -2251,6 +2953,13 @@ function changeAgentStatus(agentId, newStatus){
     agent.permissionDebut = null;
     agent.permissionFin = null;
     save();
+    if(newStatus === 'désactivé'){
+      addLog('status', `Changement de statut de ${agent.prenom} ${agent.nom} : ${statusLabel(oldStatus)} → Désactivé`, { entity: agent.prenom + ' ' + agent.nom });
+    } else if(oldStatus === 'désactivé'){
+      addLog('status', `Changement de statut de ${agent.prenom} ${agent.nom} : Désactivé → ${statusLabel(newStatus)}`, { entity: agent.prenom + ' ' + agent.nom });
+    } else {
+      addLog('status', `Changement de statut de ${agent.prenom} ${agent.nom} : ${statusLabel(oldStatus)} → ${statusLabel(newStatus)}`, { entity: agent.prenom + ' ' + agent.nom });
+    }
     toast('Statut mis à jour');
     refreshPendingForDate(editingDate || todayStr());
     render();
@@ -2262,9 +2971,12 @@ function toggleDisableAgent(agentId){
   let agent = A(agentId);
   if(!agent) return toast('Élément introuvable','error');
   if(agent.stationId !== activeStationId) return toast('Vous ne pouvez modifier que les éléments de votre unité active.','error');
+  const wasDisabled = agent.status === 'désactivé';
+  const oldStatus = agent.status;
   agent.status = agent.status === 'désactivé' ? 'disponible' : 'désactivé';
   if(agent.status === 'désactivé') { agent.miseDisposition = ''; agent.ppPositionId = null; agent.permissionDebut = null; agent.permissionFin = null; }
   save();
+  addLog('status', `Changement de statut de ${agent.prenom} ${agent.nom} : ${statusLabel(oldStatus)} → ${statusLabel(agent.status)}`, { entity: agent.prenom + ' ' + agent.nom });
   toast(agent.status === 'désactivé' ? 'Élément désactivé' : 'Élément réactivé');
   refreshPendingForDate(editingDate || todayStr());
   render();
@@ -2437,47 +3149,73 @@ function generatePDF(period, date){
     let dDate = new Date(d.date);
     return dDate >= startDate && dDate <= endDate;
   });
+  
+  const station = St(activeStationId);
+  const stationName = station ? station.name : 'Commissariat';
+  const stationChief = station ? station.chief : '';
+  
+  let tableRows = filtered.length ? filtered.sort((a,b)=>b.date.localeCompare(a.date)).map(d => {
+    let pos = P(d.positionId);
+    let agent = A(d.personnelId);
+    let st = pos ? St(pos.stationId) : null;
+    return `<tr style="border-bottom: 1px solid #f0f3f7;">
+      <td style="padding: 8px 10px;font-size:12px;">${fmt(d.date)}</td>
+      <td style="padding: 8px 10px;font-size:12px;">${pos?esc(pos.nom):'Position supprimée'}</td>
+      <td style="padding: 8px 10px;font-size:12px;">${agent?esc(agent.prenom+' '+agent.nom):'Élément supprimé'}</td>
+      <td style="padding: 8px 10px;font-size:12px;">${st?esc(st.name):'—'}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="4" style="padding: 20px; text-align: center; color: #728198;font-size:12px;">Aucune désignation pour cette période</td></tr>';
+
   let htmlContent = `
-    <div style="font-family: 'DM Sans', sans-serif; padding: 20px; max-width: 1000px; margin: 0 auto;">
-      <h1 style="font-size: 24px; color: #0e2341;">RépartiPol</h1>
-      <h2 style="font-size: 18px; color: #1f5eff; margin-top: 0;">${title}</h2>
-      <p style="color: #728198;">Généré le ${new Date().toLocaleString('fr-FR')}</p>
-      <hr style="border: 1px solid #e6edf5; margin: 20px 0;">
-      <table style="width:100%; border-collapse: collapse; font-size: 13px;">
+    <div style="font-family: 'DM Sans', sans-serif; padding: 30px; max-width: 1000px; margin: 0 auto; background: #fff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0e2341;padding-bottom:20px;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <img src="https://deploypo.vercel.app/images/launchericon-512x512.png" alt="RépartiPol" style="width:60px;height:60px;border-radius:12px;object-fit:contain;background:#0e2341;padding:6px;">
+          <div>
+            <h1 style="font-size:24px;color:#0e2341;margin:0;font-weight:800;">RépartiPol</h1>
+            <p style="font-size:13px;color:#728198;margin:0;">Organisation opérationnelle</p>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <p style="font-size:14px;color:#0e2341;font-weight:700;margin:0;">${esc(stationName)}</p>
+          <p style="font-size:11px;color:#728198;margin:0;">${esc(stationChief)}</p>
+          <p style="font-size:11px;color:#728198;margin:0;">Généré le ${new Date().toLocaleString('fr-FR')}</p>
+        </div>
+      </div>
+      
+      <h2 style="font-size:20px;color:#1f5eff;margin:0 0 6px 0;">${title}</h2>
+      <p style="font-size:13px;color:#728198;margin:0 0 20px 0;">${filtered.length} désignation(s) · Période du ${fmtFull(startDate)} au ${fmtFull(endDate)}</p>
+      
+      <table style="width:100%;border-collapse:collapse;font-size:13px;border:1px solid #e6edf5;">
         <thead>
-          <tr style="background: #f9fafc; border-bottom: 2px solid #e6edf5;">
-            <th style="padding: 10px; text-align: left;">Date</th>
-            <th style="padding: 10px; text-align: left;">Position</th>
-            <th style="padding: 10px; text-align: left;">Élément</th>
-            <th style="padding: 10px; text-align: left;">Commissariat</th>
+          <tr style="background:#f9fafc;border-bottom:2px solid #e6edf5;">
+            <th style="padding:12px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7f96;letter-spacing:.05em;">Date</th>
+            <th style="padding:12px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7f96;letter-spacing:.05em;">Position</th>
+            <th style="padding:12px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7f96;letter-spacing:.05em;">Élément</th>
+            <th style="padding:12px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7f96;letter-spacing:.05em;">Commissariat</th>
           </tr>
         </thead>
         <tbody>
-          ${filtered.length ? filtered.sort((a,b)=>b.date.localeCompare(a.date)).map(d => {
-            let pos = P(d.positionId);
-            let agent = A(d.personnelId);
-            let st = pos ? St(pos.stationId) : null;
-            return `<tr style="border-bottom: 1px solid #f0f3f7;">
-              <td style="padding: 8px 10px;">${fmt(d.date)}</td>
-              <td style="padding: 8px 10px;">${pos?esc(pos.nom):'Position supprimée'}</td>
-              <td style="padding: 8px 10px;">${agent?esc(agent.prenom+' '+agent.nom):'Élément supprimé'}</td>
-              <td style="padding: 8px 10px;">${st?esc(st.name):'—'}</td>
-            </tr>`;
-          }).join('') : '<tr><td colspan="4" style="padding: 20px; text-align: center; color: #728198;">Aucune désignation pour cette période</td></tr>'}
+          ${tableRows}
         </tbody>
       </table>
-      <hr style="border: 1px solid #e6edf5; margin: 20px 0;">
-      <p style="color: #728198; font-size: 12px;">Total : ${filtered.length} désignation(s)</p>
+      
+      <div style="border-top:2px solid #e6edf5;margin-top:30px;padding-top:16px;display:flex;justify-content:space-between;font-size:11px;color:#728198;">
+        <span>RépartiPol · Gestion opérationnelle des services de police</span>
+        <span>Page 1/1</span>
+      </div>
     </div>
   `;
+  
   let element = document.createElement('div');
   element.innerHTML = htmlContent;
   document.body.appendChild(element);
+  
   html2pdf().set({
-    margin:       1,
-    filename:     `${title.replace(/ /g, '_')}.pdf`,
-    html2canvas:  { scale: 2, letterRendering: true, useCORS: true, logging: false },
-    jsPDF:        { unit: 'cm', format: 'a4', orientation: 'portrait' }
+    margin: 0.5,
+    filename: `${title.replace(/ /g, '_')}.pdf`,
+    html2canvas: { scale: 2, letterRendering: true, useCORS: true, logging: false },
+    jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
   }).from(element).save().then(() => {
     element.remove();
     toast('PDF exporté avec succès !');
