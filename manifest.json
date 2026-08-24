@@ -87,9 +87,9 @@
 
   "screenshots": [
     {
-      "src": "/images/wide-screenshoot.png",
+      "src": "/images/banniere.png",
       "type": "image/png",
-      "sizes": "1920x1020",
+      "sizes": "1536x1024",
       "form_factor": "wide"
     },
     {
